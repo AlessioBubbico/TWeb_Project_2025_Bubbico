@@ -7,18 +7,46 @@ var logger = require('morgan');
 var mongoose = require('mongoose');
 var cors = require('cors');
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
-
-
+var connectDB = require('./databases/connection');
 
 var app = express();
+connectDB();
 
-// --- CONNESSIONE A MONGO ---
-mongoose.connect('mongodb://127.0.0.1:27017/anime_ratings')
-    .then(() => console.log('✅ Connected to MongoDB (Rating Service)'))
-    .catch(err => console.error('❌ MongoDB Connection Error:', err));
-// -------------------------------------------
+// ... altri import (express, mongoose, cors ...)
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsDoc = require('swagger-jsdoc');
+
+// Configurazione Swagger
+const swaggerOptions = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'Rating Service API',
+      version: '1.0.0',
+      description: 'API to manage anime ratings (MongoDB)',
+    },
+    servers: [
+      {
+        url: 'http://localhost:3000',
+      },
+    ],
+  },
+  // Qui gli diciamo DOVE cercare i commenti per generare la doc
+  apis: ['./routes/*.js'],
+};
+
+const swaggerDocs = swaggerJsDoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
+
+// ... qui sotto ci sono le tue route (app.use('/', ...))
+var indexRouter = require('./routes/index');
+var usersRouter = require('./routes/users');
+var ratingsRouter = require('./routes/ratings');
+
+
+
+
+
 app.use(cors());
 
 // view engine setup
@@ -33,6 +61,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/ratings', ratingsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
