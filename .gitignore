@@ -31,3 +31,5 @@ mvnw.cmd
 # Ignora file di log o temporanei di importazione dati
 *.log
 *.tmp
+
+node_modules/
