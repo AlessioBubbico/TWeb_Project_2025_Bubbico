@@ -27,12 +27,12 @@ const swaggerOptions = {
     },
     servers: [
       {
-        url: 'http://localhost:3000',
+        url: 'http://localhost:3001',
       },
     ],
   },
   // Qui gli diciamo DOVE cercare i commenti per generare la doc
-  apis: ['./routes/*.js'],
+  apis: [path.join(__dirname, 'routes/*.js')],
 };
 
 const swaggerDocs = swaggerJsDoc(swaggerOptions);
