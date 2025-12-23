@@ -12,6 +12,8 @@ var swaggerJsdoc = require('swagger-jsdoc');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var ratingsRouter = require('./routes/ratings');
+var catalogRouter = require('./routes/catalog');
+
 
 
 var app = express();
@@ -56,6 +58,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api/ratings', ratingsRouter);
+app.use('/api/catalog', catalogRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

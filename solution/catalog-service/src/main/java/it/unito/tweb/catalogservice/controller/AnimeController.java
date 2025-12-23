@@ -30,6 +30,9 @@ public class AnimeController {
     /**
      * GET /
      * Returns a paginated list of top-rated anime.
+     * @param page Page number for pagination (default is 0).
+     * @param size Number of anime per page (default is 10).
+     * @return Page of anime sorted by score in descending order.
      */
     @Operation(summary = "Home Page Anime", description = "Returns a paginated list of top-rated anime.")
     @GetMapping
@@ -42,6 +45,10 @@ public class AnimeController {
 
     /**
      * GET /api/anime/id
+     * Retrieve detailed information about an anime by its unique ID (mal_id).
+     * @param id Unique ID of the anime (mal_id).
+     * @return ResponseEntity containing the found anime or NOT FOUND status.
+     *
      */
     @Operation(
             summary = "Anime Details by ID",
@@ -65,6 +72,9 @@ public class AnimeController {
 
     /**
      * GET /api/anime/search
+     * Search for anime by title, allowing case-insensitive and partial matches.
+     * @param title Title of the anime to search for.
+     * @return List of anime matching the title (can be empty if no matches found).
      */
     @Operation(
             summary = "Title-based Anime Search",
