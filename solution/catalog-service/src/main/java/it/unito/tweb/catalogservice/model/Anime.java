@@ -1,4 +1,4 @@
-package it.unito.tweb.catalogservice.model; // <--- Se la tua cartella si chiama 'details', lascia questo. Se è 'model', cambialo in 'model'.
+package it.unito.tweb.catalogservice.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -97,6 +97,10 @@ public class Anime {
 
     @Column(name = "streaming")
     private String streaming;
+
+    public Anime(){
+
+    }
 
     public Integer getId() {
         return id;

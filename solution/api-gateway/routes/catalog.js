@@ -1,4 +1,3 @@
-// javascript
 var express = require('express');
 var router = express.Router();
 var axios = require('axios');
@@ -60,9 +59,30 @@ router.get('/anime', async function(req, res, next) {
         res.json(response.data);
     } catch (error) {
         console.error("Errore Catalog Service (List):", error.message);
-        res.status(500).json({ error: "Catalog Service non raggiungibile o errore interno" });
+        res.status(500).json({ error: "Catalog Service error" });
     }
 });
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Profile:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           description: Profile ID
+ *         username:
+ *           type: string
+ *           description: User's username
+ *         displayName:
+ *           type: string
+ *           description: Display name
+ *         avatarUrl:
+ *           type: string
+ *           description: Avatar URL
+ */
 
 /**
  * @swagger
@@ -90,7 +110,7 @@ router.get('/anime/search', async function(req, res, next) {
         res.json(response.data);
     } catch (error) {
         console.error("Errore Catalog Service (Search):", error.message);
-        res.status(500).json({ error: "Errore durante la ricerca" });
+        res.status(500).json({ error: "Error during fetching anime details" });
     }
 });
 
@@ -127,10 +147,103 @@ router.get('/anime/:id', async function(req, res, next) {
 
     } catch (error) {
         if (error.response && error.response.status === 404) {
-            return res.status(404).json({ error: "Anime non trovato nel catalogo SQL" });
+            return res.status(404).json({ error: "Anime not found in catalog" });
         }
         console.error("Errore Catalog Service (Detail):", error.message);
-        res.status(500).json({ error: "Errore nel recupero dettagli" });
+        res.status(500).json({ error: "Error during fetching anime details" });
+    }
+});
+
+/**
+ * @swagger
+ * /api/catalog/profiles/search:
+ *   post:
+ *     summary: Retrieve profiles from a list of usernames
+ *     tags:
+ *       - Catalog
+ *     requestBody:
+ *       description: Array of usernames to search for
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: array
+ *             items:
+ *               type: string
+ *             example: ["alice","bob"]
+ *     responses:
+ *       200:
+ *         description: List of profiles found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Profile'
+ *       400:
+ *         description: Bad request (e.g., missing body or invalid format)
+ *       500:
+ *         description: Internal gateway or Profiles Service error
+ */
+
+const JAVA_SERVICE_URL = 'http://localhost:8081';
+
+router.post('/profiles/search', async function(req, res) {
+    try {
+        const usernamesList = req.body;
+        const response = await axios.post(`${JAVA_SERVICE_URL}/api/profiles/searchProfiles`, usernamesList);
+
+        res.json(response.data);
+
+    } catch (error) {
+        console.error("Error : ", error.message);
+        res.json([]);
+    }
+});
+
+/**
+ * @swagger
+ * /api/catalog/profiles/{username}:
+ *   get:
+ *     summary: Retrieve a profile by username
+ *     tags:
+ *       - Catalog
+ *     parameters:
+ *       - in: path
+ *         name: username
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Username to retrieve
+ *     responses:
+ *       200:
+ *         description: Profile found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Profile'
+ *       404:
+ *         description: Profile not found
+ *       500:
+ *         description: Internal gateway or Profiles Service error
+ */
+router.get('/profiles/:username', async function(req, res) {
+    try {
+        const username = req.params.username;
+
+
+        const response = await axios.get(`${JAVA_SERVICE_URL}/api/profiles/${username}`);
+
+        res.json(response.data);
+
+    } catch (error) {
+
+        if (error.response && error.response.status === 404) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        console.error("Java error:", error.message);
+        res.status(500).json({ error: "Profiles server error" });
     }
 });
 
