@@ -6,4 +6,7 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Anime Database' });
 });
 
+router.get('/dettaglio', function(req, res, next) {
+  res.render('dettaglio', { title: 'Anime Detail' });
+});
 module.exports = router;

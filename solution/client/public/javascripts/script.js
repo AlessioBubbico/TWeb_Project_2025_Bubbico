@@ -1,21 +1,37 @@
+// Variabili globali per la paginazione
 let currentPage = 0;
 const pageSize = 12;
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Carica la prima pagina
+
+    // 1. CERCHIAMO IL CONTAINER DELLA HOME
+    const container = document.getElementById('anime-container');
+
+    // 2. PROTEZIONE (Guard Clause)
+    // Se il container non esiste significa che siamo nella pagina dettaglio
+    if (!container) {
+        return;
+    }
+
+
+    // Carica la prima pagina
     loadAnime(0);
 
-    // 2. Gestione click bottone "Precedente"
-    document.getElementById('btn-prev').addEventListener('click', () => {
-        if (currentPage > 0) {
-            loadAnime(currentPage - 1);
-        }
-    });
+    // Gestione pulsanti
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
 
-    // 3. Gestione click bottone "Successivo"
-    document.getElementById('btn-next').addEventListener('click', () => {
-        loadAnime(currentPage + 1);
-    });
+    if (btnPrev) {
+        btnPrev.addEventListener('click', () => {
+            if (currentPage > 0) loadAnime(currentPage - 1);
+        });
+    }
+
+    if (btnNext) {
+        btnNext.addEventListener('click', () => {
+            loadAnime(currentPage + 1);
+        });
+    }
 });
 
 async function loadAnime(pageNumber) {

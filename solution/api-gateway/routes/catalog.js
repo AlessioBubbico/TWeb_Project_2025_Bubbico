@@ -139,7 +139,7 @@ router.get('/anime/:id', async function(req, res, next) {
         const animeId = req.params.id;
 
 
-        const response = await axios.get(`${CATALOG_SERVICE_URL}/id`, {
+        const response = await axios.get(`${CATALOG_SERVICE_URL}/${animeId}`, {
             params: { id: animeId }
         });
 

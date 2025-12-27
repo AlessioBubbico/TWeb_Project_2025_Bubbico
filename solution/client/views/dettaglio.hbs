@@ -1,0 +1,50 @@
+<div class="container mt-5">
+    <a href="/" class="btn btn-outline-secondary mb-4">&larr; Torna alla Lista</a>
+
+    <div id="detail-container">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Caricamento dettagli...</p>
+        </div>
+    </div>
+</div>
+
+<script id="detail-template" type="text/x-handlebars-template">
+    <div class="row">
+        <div class="col-md-4">
+            <img src="\{{imageUrl}}" class="img-fluid rounded shadow" alt="\{{title}}"
+                 onerror="this.src='https://via.placeholder.com/400x600?text=No+Image'">
+        </div>
+
+        <div class="col-md-8">
+            <h1 class="mb-3">\{{title}}</h1>
+            <h4 class="text-muted mb-4">\{{titleJapanese}}</h4>
+
+            <div class="mb-3">
+                <span class="badge bg-primary">\{{type}}</span>
+                <span class="badge bg-secondary">\{{status}}</span>
+                <span class="badge bg-info text-dark">Episodes: \{{episodes}}</span>
+            </div>
+
+            <h5>Trama</h5>
+            <p class="lead" style="font-size: 1rem;">
+    \{{synopsis}}
+            </p>
+
+            <hr>
+
+            <div class="row mt-4">
+                <div class="col-6">
+                    <strong>Anno:</strong> \{{year}}<br>
+                    <strong>Stagione:</strong> \{{season}}
+                </div>
+                <div class="col-6">
+                    <strong>Popolarità:</strong> #\{{popularity}}<br>
+                    <strong>Rank:</strong> #\{{rank}}
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script src="/javascripts/detail-script.js"></script>
