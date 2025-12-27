@@ -1,5 +1,15 @@
 <h1>{{title}}</h1>
 
+<div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+        <div class="input-group">
+            <input type="text" id="search-input" class="form-control" placeholder="Cerca un anime (es. Naruto)...">
+            <button class="btn btn-primary" id="btn-search" type="button">Cerca 🔍</button>
+            <button class="btn btn-outline-secondary" id="btn-reset" type="button" style="display: none;">❌</button>
+        </div>
+    </div>
+</div>
+
 <div id="anime-container" class="row">
     <div class="spinner-border text-primary" role="status">
         <span class="visually-hidden">Loading...</span>
@@ -7,7 +17,7 @@
 </div>
 
 
-<div class="d-flex justify-content-center align-items-center gap-3 mt-4 mb-5">
+<div id="pagination-container" class="d-flex justify-content-center align-items-center gap-3 mt-4 mb-5">
     <button id="btn-prev" class="btn btn-outline-primary" disabled>
         &larr; Precedente
     </button>

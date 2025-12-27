@@ -1,23 +1,93 @@
-// Variabili globali per la paginazione
 let currentPage = 0;
 const pageSize = 12;
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. CERCHIAMO IL CONTAINER DELLA HOME
+    // Check if we are on the home page
     const container = document.getElementById('anime-container');
+    if (!container) return;
 
-    // 2. PROTEZIONE (Guard Clause)
-    // Se il container non esiste significa che siamo nella pagina dettaglio
-    if (!container) {
-        return;
+    // Event delegation for detail buttons
+    // Click event listener on the container
+    // This will handle clicks on dynamically generated buttons
+    container.addEventListener('click', (event) => {
+        const button = event.target.closest('.btn-detail');
+
+        if (button) {
+            const animeId = button.getAttribute('data-id');
+
+            console.log("Cliccato dettaglio per ID:", animeId);
+            window.location.href = `/detail?id=${animeId}`;
+        }
+    });
+    // Elements for search and reset
+    const searchInput = document.getElementById('search-input');
+    const btnSearch = document.getElementById('btn-search');
+    const btnReset = document.getElementById('btn-reset');
+    const paginationDiv = document.getElementById('pagination-container');
+
+    loadAnime(0);
+
+
+    // Search with button
+    btnSearch.addEventListener('click', () => {
+        const query = searchInput.value.trim();
+        if (query) performSearch(query);
+    });
+
+    // Search with Enter key
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const query = searchInput.value.trim();
+            if (query) performSearch(query);
+        }
+    });
+
+    // Click on Reset button to clear search and reload normal list
+    btnReset.addEventListener('click', () => {
+        searchInput.value = '';
+        btnReset.style.display = 'none';
+        if(paginationDiv) {
+            paginationDiv.style.display = '';
+            paginationDiv.classList.add('d-flex');
+        }
+        loadAnime(0);
+    });
+
+
+    // Search function
+    async function performSearch(query) {
+        container.innerHTML = '<div class="spinner-border text-primary" role="status"></div>';
+
+        try {
+            console.log("Cerco:", query);
+            const response = await axios.get('http://localhost:3000/api/catalog/anime/search', {
+                params: { title: query }
+            });
+
+            const results = response.data;
+
+            // hide pagination and show reset button
+            if (paginationDiv){
+                paginationDiv.classList.remove('d-flex');
+                paginationDiv.style.display = 'none';
+            }
+            btnReset.style.display = 'block'; // Mostra reset
+
+            if (results.length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">Nessun anime trovato.</div>';
+                return;
+            }
+
+            renderAnime(results);
+
+        } catch (error) {
+            console.error(error);
+            container.innerHTML = `<div class="alert alert-danger">Errore ricerca: ${error.message}</div>`;
+        }
     }
 
 
-    // Carica la prima pagina
-    loadAnime(0);
-
-    // Gestione pulsanti
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
 
@@ -34,6 +104,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// Render anime cards
+function renderAnime(animeList) {
+    const container = document.getElementById('anime-container');
+    const source = document.getElementById('anime-template').innerHTML;
+    const template = Handlebars.compile(source);
+    container.innerHTML = template({ animes: animeList });
+}
+
+// 2. Load home page anime
 async function loadAnime(pageNumber) {
     const container = document.getElementById('anime-container');
     const pageIndicator = document.getElementById('page-indicator');
@@ -45,46 +124,30 @@ async function loadAnime(pageNumber) {
     try {
         console.log("Richiedo pagina:", pageNumber);
 
-        // --- CHIAMATA AL MAIN SERVER ---
-        // Passiamo la pagina come parametro query
         const response = await axios.get('http://localhost:3000/api/catalog/anime', {
-            params: {
-                page: pageNumber,
-                size: pageSize
-            }
+            params: { page: pageNumber, size: pageSize }
         });
 
         const rawData = response.data;
-
-        // Gestione dati Spring Boot (content vs array diretto)
+        // Gestione Spring Boot (content)
         const listaAnime = rawData.content ? rawData.content : rawData;
-
         const totalPages = rawData.totalPages || 1;
-        // Se la lista è vuota (siamo oltre l'ultima pagina)
+
         if (listaAnime.length === 0 && pageNumber > 0) {
-            alert("Nessun altro anime trovato!");
-            loadAnime(pageNumber - 1); // Torna indietro
+            loadAnime(pageNumber - 1);
             return;
         }
 
-        // Aggiorna variabile globale
         currentPage = pageNumber;
 
-        // Compila Template
-        const source = document.getElementById('anime-template').innerHTML;
-        // Inizializza Handlebars
-        const template = Handlebars.compile(source);
-        // Genera HTML
-        const html = template({ animes: listaAnime });
-        // Inserisci nell'HTML
-        container.innerHTML = html;
+        renderAnime(listaAnime);
 
-        // Aggiorna interfaccia paginazione
-        pageIndicator.innerText = `Pagina ${currentPage + 1} di ${totalPages}`;
-        btnNext.disabled = (currentPage >= totalPages - 1);
-        btnPrev.disabled = (currentPage === 0);
+        if (pageIndicator) {
+            pageIndicator.innerText = `Pagina ${currentPage + 1} di ${totalPages}`;
+            if(btnPrev) btnPrev.disabled = (currentPage === 0);
+            if(btnNext) btnNext.disabled = (currentPage >= totalPages - 1);
+        }
 
-        // Scrolla in alto
         window.scrollTo(0, 0);
 
     } catch (error) {
