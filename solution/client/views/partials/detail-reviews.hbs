@@ -1,0 +1,27 @@
+{{!-- client/views/partials/detail-reviews.hbs --}}
+{{!-- Se la lista è vuota --}}
+\{{#unless reviews}}
+<div class="alert alert-light border">Nessuna recensione presente.</div>
+\{{/unless}}
+
+{{!-- Loop sulle recensioni --}}
+\{{#each reviews}}
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="card-title mb-0">
+                👤 \{{username}}
+            </h5>
+            {{!-- Logica semplice per il colore: gestiscila magari con un helper o classe fissa per ora --}}
+            <span class="badge bg-primary fs-6">
+                Voto: \{{score}}/10
+            </span>
+        </div>
+
+        <div class="card-text text-muted small mb-2">
+            Status: <strong>\{{status}}</strong>
+            &bull; Episodi visti: \{{num_watched_episodes}}
+        </div>
+    </div>
+</div>
+\{{/each}}

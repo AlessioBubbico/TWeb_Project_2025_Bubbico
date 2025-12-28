@@ -1,15 +1,28 @@
 let currentPage = 0;
 const pageSize = 12;
 
+// DOMContentLoaded handler
+/**
+ * Initialize home page behavior when DOM is ready.
+ * - Binds event delegation for detail buttons.
+ * - Wires search, reset and pagination controls.
+ * - Starts initial load of the anime listing.
+ *
+ * @returns {void}
+ */
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Check if we are on the home page
     const container = document.getElementById('anime-container');
     if (!container) return;
 
-    // Event delegation for detail buttons
-    // Click event listener on the container
-    // This will handle clicks on dynamically generated buttons
+    // Event delegation click handler (inside DOMContentLoaded)
+    /**
+     * Handle clicks delegated from the `anime-container`.
+     * - Finds the closest `.btn-detail` target and navigates to the detail page.
+     *
+     * @param {MouseEvent} event
+     * @returns {void}
+     */
     container.addEventListener('click', (event) => {
         const button = event.target.closest('.btn-detail');
 
@@ -20,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = `/detail?id=${animeId}`;
         }
     });
-    // Elements for search and reset
+
     const searchInput = document.getElementById('search-input');
     const btnSearch = document.getElementById('btn-search');
     const btnReset = document.getElementById('btn-reset');
@@ -55,7 +68,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // Search function
+    // performSearch function
+    /**
+     * Perform a search by anime title and render results.
+     * - Shows a loading spinner and calls the search API with `title` param.
+     * - Hides pagination and shows the reset button for search results.
+     * - Renders results or displays a warning when nothing is found.
+     * - Handles and displays API errors.
+     *
+     * @async
+     * @param {string} query - The search text trimmed from the input.
+     * @returns {Promise<void>}
+     */
     async function performSearch(query) {
         container.innerHTML = '<div class="spinner-border text-primary" role="status"></div>';
 
@@ -72,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 paginationDiv.classList.remove('d-flex');
                 paginationDiv.style.display = 'none';
             }
-            btnReset.style.display = 'block'; // Mostra reset
+            btnReset.style.display = 'block';
 
             if (results.length === 0) {
                 container.innerHTML = '<div class="alert alert-warning">Nessun anime trovato.</div>';
@@ -104,7 +128,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Render anime cards
+// renderAnime function
+/**
+ * Render a list of anime cards into the `anime-container` using Handlebars.
+ *
+ * @param {Array<Object>} animeList - Array of anime objects to render.
+ * @returns {void}
+ */
 function renderAnime(animeList) {
     const container = document.getElementById('anime-container');
     const source = document.getElementById('anime-template').innerHTML;
@@ -112,7 +142,18 @@ function renderAnime(animeList) {
     container.innerHTML = template({ animes: animeList });
 }
 
-// 2. Load home page anime
+// loadAnime function
+/**
+ * Load a paginated page of anime for the home listing.
+ * - Requests the catalog API with `page` and `size` params.
+ * - Normalizes Spring Boot responses that use `content` and `totalPages`.
+ * - Updates pagination UI and disables prev/next buttons when appropriate.
+ * - If requested page is empty and not the first, retries the previous page.
+ *
+ * @async
+ * @param {number} pageNumber - Zero-based page index to load.
+ * @returns {Promise<void>}
+ */
 async function loadAnime(pageNumber) {
     const container = document.getElementById('anime-container');
     const pageIndicator = document.getElementById('page-indicator');
@@ -129,7 +170,7 @@ async function loadAnime(pageNumber) {
         });
 
         const rawData = response.data;
-        // Gestione Spring Boot (content)
+        // Normalize response: if `response.data.content` exists use it, otherwise use `response.data`
         const listaAnime = rawData.content ? rawData.content : rawData;
         const totalPages = rawData.totalPages || 1;
 
