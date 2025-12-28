@@ -1,3 +1,7 @@
+let currentReviewPage = 1;
+const reviewPageSize = 5;
+let totalReviewPages = 1;
+
 // DOMContentLoaded handler
 /**
  * Initialize the detail page when DOM is ready.
@@ -13,8 +17,24 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!animeId) return;
 
-    loadAnimeDetails(animeId);
-    loadReviews(animeId);
+    await loadAnimeDetails(animeId);
+    loadReviews(animeId, 1);
+    loadAverageScore(animeId);
+
+    const btnPrev = document.getElementById('btn-prev-reviews');
+    const btnNext = document.getElementById('btn-next-reviews');
+
+    btnPrev.addEventListener('click', () => {
+        if (currentReviewPage > 1) {
+            loadReviews(animeId, currentReviewPage - 1);
+        }
+    });
+
+    btnNext.addEventListener('click', () => {
+        if (currentReviewPage < totalReviewPages) {
+            loadReviews(animeId, currentReviewPage + 1);
+        }
+    });
 });
 
 // loadAnimeDetails function
@@ -60,20 +80,88 @@ async function loadAnimeDetails(id) {
  * @param {string} id - Anime identifier (from query string).
  * @returns {Promise<void>}
  */
-async function loadReviews(id) {
+async function loadReviews(id, page) {
     const container = document.getElementById('reviews-container');
+    const paginationContainer = document.getElementById('reviews-pagination');
+    container.style.opacity = '0.5';
+
     try {
-        const response = await axios.get(`http://localhost:3000/api/ratings/anime/${id}`);
+        const response = await axios.get(`http://localhost:3000/api/ratings/anime/${id}`, {
+            params: {
+                page: page,
+                limit: reviewPageSize
+            }
+        });
+
+        const { data, meta } = response.data;
+
+        container.style.opacity = '1';
+        if (!data || data.length === 0) {
+            container.innerHTML = '<div class="alert alert-light border">Nessuna recensione presente.</div>';
+            paginationContainer.style.display = 'none';
+            return;
+        }
 
 
-        const reviewsList = response.data.data ? response.data.data : response.data;
+        const source = document.getElementById('reviews-template').innerHTML;
+        const template = Handlebars.compile(source);
+        container.innerHTML = template({ reviews: data });
+
+        /*const reviewsList = response.data.data ? response.data.data : response.data;
         const source = document.getElementById('reviews-template').innerHTML;
         const template = Handlebars.compile(source);
 
-        container.innerHTML = template({ reviews: reviewsList });
+        container.innerHTML = template({ reviews: reviewsList });*/
 
+        if (meta && meta.totalPages > 1) {
+            paginationContainer.style.display = 'flex';
+
+
+            currentReviewPage = meta.page; // o page (parametro)
+            totalReviewPages = meta.totalPages;
+
+            document.getElementById('review-current-page').innerText = currentReviewPage;
+            document.getElementById('review-total-pages').innerText = totalReviewPages;
+
+            document.getElementById('btn-prev-reviews').disabled = (currentReviewPage <= 1);
+            document.getElementById('btn-next-reviews').disabled = (currentReviewPage >= totalReviewPages);
+        } else {
+            paginationContainer.style.display = 'none';
+        }
     } catch (error) {
         console.error(error);
         container.innerHTML = `<div class="alert alert-warning">Impossibile caricare recensioni.</div>`;
+    }
+}
+
+// loadAverageScore function
+/**
+ * Fetch and display the average score for a given anime id.
+ *
+ * - Calls the average score API endpoint.
+ * - Updates the `average-score` element with the retrieved score.
+ * - On error logs the error and displays a warning message.
+ *
+ * @async
+ * @param {string} id - Anime identifier (from query string).
+ * @returns {Promise<void>}
+ */
+async function loadAverageScore(id) {
+    try {
+        const response = await axios.get(`http://localhost:3000/api/ratings/anime/${id}/average`);
+        const data = response.data;
+        if (data && data.average_score > 0) {
+            const badge = document.getElementById('avg-score-badge');
+            const valueSpan = document.getElementById('avg-score-value');
+            const votesSpan = document.getElementById('total-votes');
+
+            valueSpan.innerText = data.average_score;
+            votesSpan.innerText = data.total_votes;
+
+            badge.style.display = 'inline-block';
+        }
+    }
+    catch (error) {
+        console.log("Media voti non disponibile o errore:", error.message);
     }
 }

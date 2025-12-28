@@ -16,6 +16,20 @@
             <div id="reviews-container">
                 <div class="spinner-border text-secondary spinner-sm" role="status"></div>
             </div>
+            <div id="reviews-pagination" class="d-flex justify-content-center align-items-center gap-3 mt-4" style="display: none;">
+                <button id="btn-prev-reviews" class="btn btn-sm btn-outline-primary">
+                    &larr; Precedente
+                </button>
+
+                <span class="small text-muted">
+                Pagina <span id="review-current-page" class="fw-bold text-dark">1</span>
+                di <span id="review-total-pages">1</span>
+            </span>
+
+                <button id="btn-next-reviews" class="btn btn-sm btn-outline-primary">
+                    Successivo &rarr;
+                </button>
+            </div>
         </div>
     </div>
 </div>
