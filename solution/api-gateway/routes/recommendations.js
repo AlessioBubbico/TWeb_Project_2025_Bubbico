@@ -22,51 +22,73 @@ var axios = require('axios');
  * @swagger
  * /api/recommendations/anime/{id}:
  *   get:
- *     summary: Get a list of recommended animes based on a specific anime
+ *     summary: Get anime recommendations based on a given anime ID
  *     tags:
  *       - Recommendations
  *     parameters:
  *       - in: path
  *         name: id
+ *         required: true
  *         schema:
  *           type: integer
- *         required: true
- *         description: The numeric ID of the anime (e.g., 30276)
+ *         description: The ID of the anime to get recommendations for
  *     responses:
- *       '200':
- *         description: The list of recommended animes
+ *       200:
+ *         description: A list of recommended animes
  *         content:
  *           application/json:
  *             schema:
  *               type: array
  *               items:
  *                 $ref: '#/components/schemas/Recommendation'
- *       '500':
+ *       500:
  *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Recommendation'
+ *                 example: []
+ *                 description: Returns an empty array in case of error
+ *
  */
 // URL Rating Service
 const RATING_SERVICE_URL = 'http://localhost:3001';
+const CATALOG_SERVICE_URL = 'http://localhost:8081';
 
-/* * GET /api/recommendations/anime/:id
- * Il Gateway riceve la richiesta e la gira al microservice
- */
-router.get('/anime/:id', async function(req, res, next) {
+router.get('/anime/:id', async function(req, res) {
     try {
         const animeId = req.params.id;
 
+        const mongoResponse = await axios.get(`${RATING_SERVICE_URL}/recommendations/anime/${animeId}`);
+        const recommendedIds = mongoResponse.data;
 
-        const targetUrl = `${RATING_SERVICE_URL}/recommendations/anime/${animeId}`;
+        if (!recommendedIds || recommendedIds.length === 0) {
+            return res.json([]);
+        }
 
-        console.log(`Gateway: Inoltro richiesta raccomandazioni a ${targetUrl}`);
+        console.log(`Gateway: Trovati ID raccomandati: ${recommendedIds}. Recupero dettagli...`);
 
-        const response = await axios.get(targetUrl);
+        const detailsPromises = recommendedIds.map(recId =>
+            axios.get(`${CATALOG_SERVICE_URL}/api/anime/${recId}`)
+                .then(response => response.data)
+                .catch(err => {
 
-        res.json(response.data);
+                    console.error(`Errore recupero dettagli per ID ${recId}:`, err.message);
+                    return null;
+                })
+        );
+
+        const animesRaw = await Promise.all(detailsPromises);
+
+        const validAnimes = animesRaw.filter(a => a !== null);
+
+        res.json(validAnimes);
 
     } catch (error) {
-        console.error("Errore Gateway Recommendations:", error.message);
-
-        res.json([]);
+        console.error("Errore Gateway Aggregation:", error.message);
+        res.status(500).json([]);
     }
 });
 

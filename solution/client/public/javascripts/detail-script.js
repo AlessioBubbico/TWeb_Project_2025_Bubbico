@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadAnimeDetails(animeId);
     loadReviews(animeId, 1);
     loadAverageScore(animeId);
+    loadRecommendations(animeId);
 
     const btnPrev = document.getElementById('btn-prev-reviews');
     const btnNext = document.getElementById('btn-next-reviews');
@@ -163,5 +164,66 @@ async function loadAverageScore(id) {
     }
     catch (error) {
         console.log("Media voti non disponibile o errore:", error.message);
+    }
+}
+
+// loadRecommendations function
+/**
+ *
+ * Fetch and display anime recommendations based on a given anime id.
+ *
+ * - Calls the recommendations API endpoint.
+ * - Renders the recommended animes into the `reco-container`.
+ * - If no recommendations are found, hides the recommendations section.
+ * - On error logs the error and hides the recommendations section.
+ * * @async
+ * @param {string} id - Anime identifier (from query string).
+ * @returns {Promise<void>}
+ *
+ * */
+async function loadRecommendations(id) {
+    const container = document.getElementById('reco-container');
+    const wrapper = document.getElementById('reco-wrapper');
+
+    try {
+        console.log("Richiedo raccomandazioni complete al Gateway...");
+
+        const response = await axios.get(`http://localhost:3000/api/recommendations/anime/${id}`);
+        const animes = response.data;
+
+        // Se la lista è vuota, nascondi e esci
+        if (!animes || animes.length === 0) {
+            wrapper.style.display = 'none';
+            return;
+        }
+
+        const html = animes.map(anime => `
+            <div class="col-6 col-md-2 mb-3">
+                <div class="card h-100 shadow-sm border-0" 
+                     style="cursor: pointer; transition: transform 0.2s;" 
+                     onclick="window.location.href='/detail?id=${anime.id}'"
+                     onmouseover="this.style.transform='scale(1.05)'"
+                     onmouseout="this.style.transform='scale(1)'">
+                    
+                    <img src="${anime.imageUrl}" class="card-img-top rounded" 
+                         style="height: 160px; object-fit: cover;" 
+                         alt="${anime.title}"
+                         onerror="this.onerror=null; this.src='https://placehold.co/150x200?text=No+Img';">
+                    
+                    <div class="card-body p-2 text-center">
+                        <small class="fw-bold text-dark d-block text-truncate" title="${anime.title}">
+                            ${anime.title}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        container.innerHTML = html;
+        wrapper.style.display = 'block';
+
+    } catch (error) {
+        console.error("Errore caricamento raccomandazioni:", error);
+        wrapper.style.display = 'none';
     }
 }
