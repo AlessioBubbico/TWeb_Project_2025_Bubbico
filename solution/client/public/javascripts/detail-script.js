@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadAverageScore(animeId);
     loadRecommendations(animeId);
     loadCharacters(animeId);
+    loadStaff(animeId);
 
     const btnPrev = document.getElementById('btn-prev-reviews');
     const btnNext = document.getElementById('btn-next-reviews');
@@ -273,5 +274,55 @@ async function loadCharacters(id) {
 
     } catch (error) {
         console.error("Errore caricamento personaggi:", error);
+    }
+}
+
+/**
+ * Fetch and display staff for a given anime id.
+ *
+ * - Calls the staff API endpoint.
+ * - Renders the staff into the `staff-container`.
+ * - If no staff are found, hides the staff section.
+ * - On error logs the error.
+ *
+ * @async
+ * @param {string} id - Anime identifier (from query string).
+ * @returns {Promise<void>}
+ */
+async function loadStaff(id) {
+    try {
+        const response = await axios.get(`http://localhost:3000/api/catalog/anime/${id}/staff`);
+        const staffList = response.data;
+
+        if (!staffList || staffList.length === 0) return;
+
+        const container = document.getElementById('staff-container');
+        document.getElementById('staff-section').style.display = 'block';
+
+        const html = staffList.map(person => `
+            <div class="card border-0 shadow-sm" style="min-width: 120px; width: 120px;">
+                <div style="position: relative;">
+                    <img src="${person.image}" 
+                         class="card-img-top rounded-circle mx-auto d-block mt-2" 
+                         style="height: 100px; width: 100px; object-fit: cover;" 
+                         alt="${person.name}"
+                         onerror="this.src='https://via.placeholder.com/100?text=Staff'">
+                </div>
+                
+                <div class="card-body p-2 text-center">
+                    <p class="card-text fw-bold mb-0 text-truncate" style="font-size: 0.85rem;" title="${person.name}">
+                        ${person.name}
+                    </p>
+                    <small class="text-muted d-block text-truncate" style="font-size: 0.75rem;" title="${person.position}">
+                        ${person.position}
+                    </small>
+                </div>
+            </div>
+        `).join('');
+
+        container.innerHTML = html;
+
+    } catch (error) {
+        console.error("Errore caricamento staff:", error);
     }
 }

@@ -13,7 +13,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import it.unito.tweb.catalogservice.service.PersonService;
+import it.unito.tweb.catalogservice.dto.StaffDTO;
 import java.util.List;
 
 @RestController
@@ -23,11 +24,15 @@ public class AnimeController {
 
     private final AnimeService animeService;
     private final CharacterService characterService;
+    private final PersonService personService;
 
     @Autowired
-    public AnimeController(AnimeService animeService, CharacterService characterService) {
+    public AnimeController(AnimeService animeService,
+                           CharacterService characterService,
+                           PersonService personService) {
         this.animeService = animeService;
         this.characterService = characterService;
+        this.personService = personService;
     }
 
     /**
@@ -103,5 +108,11 @@ public class AnimeController {
         return ResponseEntity.ok(characters);
     }
 
-
+    @Operation(summary = "Get staff for an anime")
+    @ApiResponse(responseCode = "200", description = "List of staff members associated with the anime")
+    @GetMapping("/{id}/staff")
+    public ResponseEntity<List<StaffDTO>> getAnimeStaff(@PathVariable Long id) {
+        List<StaffDTO> staff = personService.getStaffByAnimeId(id);
+        return ResponseEntity.ok(staff);
+    }
 }

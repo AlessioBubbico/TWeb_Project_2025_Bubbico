@@ -299,4 +299,56 @@ router.get('/anime/:id/characters', async function(req, res) {
     }
 });
 
+/**
+ * @swagger
+ * /api/catalog/anime/{id}/staff:
+ *   get:
+ *     summary: Retrieve the list of staff members for a specific anime
+ *     tags:
+ *       - Catalog
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The numeric ID of the anime
+ *     responses:
+ *       200:
+ *         description: List of staff members for the specified anime
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: integer
+ *                     description: Staff member ID
+ *                   name:
+ *                     type: string
+ *                     description: Staff member name
+ *                   role:
+ *                     type: string
+ *                     description: Role of the staff member in the anime
+ *       404:
+ *         description: Anime not found
+ *       500:
+ *         description: Internal server error
+ */
+
+router.get('/anime/:id/staff', async function(req, res) {
+    try {
+        const animeId = req.params.id;
+        console.log(`Gateway: Richiedo Staff per anime ${animeId}...`);
+
+        const response = await axios.get(`${CATALOG_SERVICE_URL}/${animeId}/staff`);
+        res.json(response.data);
+    } catch (error) {
+        console.error("Errore Gateway Staff:", error.message);
+        res.json([]);
+    }
+});
+
 module.exports = router;
