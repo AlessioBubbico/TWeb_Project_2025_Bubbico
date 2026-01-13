@@ -5,7 +5,9 @@ import it.unito.tweb.catalogservice.repository.CharacterRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import it.unito.tweb.catalogservice.model.Character;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CharacterService {
@@ -24,5 +26,14 @@ public class CharacterService {
      * */
     public List<CharacterRoleDTO> getCharactersByAnimeId(Long animeId) {
         return characterRepository.findCharactersByAnimeId(animeId);
+    }
+
+    /**
+     * GET /api/characters/{id}: Retrieve character details by ID.
+     * @param id Unique ID of the character.
+     * @return Optional containing the found character or empty if not found.
+     * */
+    public Optional<Character> getCharacterById(Integer id) {
+        return characterRepository.findById(id);
     }
 }

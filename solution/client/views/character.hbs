@@ -1,0 +1,38 @@
+<div class="container mt-5">
+    <button onclick="history.back()" class="btn btn-outline-secondary mb-4">
+        <i class="bi bi-arrow-left"></i> Torna indietro
+    </button>
+
+    <div class="row">
+        <div class="col-md-4 text-center">
+            <img id="char-image" src="" class="img-fluid rounded shadow mb-3"
+                 style="max-width: 100%; height: auto;" alt="Character Image">
+
+            <h2 id="char-name-kanji" class="text-muted mb-3"></h2>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-heart-fill text-danger"></i> Fan Favorites</h5>
+                    <p class="card-text display-6 fw-bold" id="char-favorites">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <h1 id="char-name" class="display-4 fw-bold mb-4">Loading...</h1>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-bold">
+                    Informazioni & Biografia
+                </div>
+                <div class="card-body">
+                    <p id="char-about" class="card-text" style="white-space: pre-line; line-height: 1.6;">
+                        Caricamento informazioni...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/javascripts/character-script.js"></script>

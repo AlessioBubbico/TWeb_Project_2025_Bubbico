@@ -244,10 +244,15 @@ async function loadCharacters(id) {
         if (!characters || characters.length === 0) return;
 
         const container = document.getElementById('characters-container');
-        const section = document.getElementById('characters-section');
+        document.getElementById('characters-section').style.display = 'block';
 
         const html = characters.map(char => `
-            <div class="card border-0 shadow-sm" style="min-width: 120px; width: 120px;">
+            <div class="card border-0 shadow-sm character-card" 
+                 style="min-width: 120px; width: 120px; cursor: pointer; transition: transform 0.2s;" 
+                 onclick="goToCharacterDetail(${char.id})"
+                 onmouseover="this.style.transform='scale(1.05)'"
+                 onmouseout="this.style.transform='scale(1)'">
+                 
                 <div style="position: relative;">
                     <img src="${char.image}" 
                          class="card-img-top rounded" 
@@ -270,7 +275,6 @@ async function loadCharacters(id) {
         `).join('');
 
         container.innerHTML = html;
-        section.style.display = 'block';
 
     } catch (error) {
         console.error("Errore caricamento personaggi:", error);
@@ -326,3 +330,19 @@ async function loadStaff(id) {
         console.error("Errore caricamento staff:", error);
     }
 }
+
+/**
+ * Navigate to the character detail page for a given character id.
+ *
+ * @param {string} id - Character identifier.
+ */
+function goToCharacterDetail(id) {
+    console.log("Navigazione verso personaggio:", id);
+    window.location.href = `/character?id=${id}`;
+}
+
+/**
+ *
+ * @type {goToCharacterDetail}
+ */
+window.goToCharacterDetail = goToCharacterDetail;

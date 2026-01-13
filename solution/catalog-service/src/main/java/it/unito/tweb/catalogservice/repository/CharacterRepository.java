@@ -21,7 +21,6 @@ public interface CharacterRepository extends JpaRepository<Character, Integer> {
         JOIN character_anime_works w ON c.character_mal_id = w.character_mal_id
         WHERE w.anime_mal_id = :animeId
         ORDER BY w.role ASC, c.name ASC
-        LIMIT 20
         """, nativeQuery = true)
     List<CharacterRoleDTO> findCharactersByAnimeId(@Param("animeId") Long animeId);
 }

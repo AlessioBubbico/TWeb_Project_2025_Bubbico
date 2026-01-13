@@ -21,7 +21,6 @@ public interface PersonRepository extends JpaRepository<Person, Integer> {
         JOIN person_anime_works w ON p.person_mal_id = w.person_mal_id
         WHERE w.anime_mal_id = CAST(:animeId AS TEXT) 
         ORDER BY w.position ASC
-        LIMIT 20
         """, nativeQuery = true)
     List<StaffDTO> findStaffByAnimeId(@Param("animeId") Long animeId);
 }

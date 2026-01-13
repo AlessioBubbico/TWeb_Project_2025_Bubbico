@@ -351,4 +351,55 @@ router.get('/anime/:id/staff', async function(req, res) {
     }
 });
 
+// GET /api/catalog/character/:id
+/**
+ * @swagger
+ * /api/catalog/character/{id}:
+ *   get:
+ *     summary: Retrieve character details by ID
+ *     tags:
+ *       - Catalog
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The numeric ID of the character
+ *     responses:
+ *       200:
+ *         description: Character details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                   description: Character ID
+ *                 name:
+ *                   type: string
+ *                   description: Character name
+ *                 description:
+ *                   type: string
+ *                   description: Character description
+ *       404:
+ *         description: Character not found
+ *       500:
+ *         description: Internal server error
+ */
+
+router.get('/character/:id', async (req, res) => {
+    try {
+        const charId = req.params.id;
+        const SERVICE_URL = 'http://localhost:8081';
+
+        const response = await axios.get(`${SERVICE_URL}/api/characters/${charId}`);
+
+        res.json(response.data);
+    } catch (error) {
+        console.error("Errore Gateway Character Detail:", error.message);
+        res.status(404).json({ error: "Character not found" });
+    }
+});
 module.exports = router;
