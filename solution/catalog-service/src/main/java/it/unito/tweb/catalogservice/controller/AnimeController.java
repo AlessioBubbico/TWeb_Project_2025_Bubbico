@@ -3,8 +3,11 @@ package it.unito.tweb.catalogservice.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import it.unito.tweb.catalogservice.dto.CharacterRoleDTO;
 import it.unito.tweb.catalogservice.model.Anime;
 import it.unito.tweb.catalogservice.service.AnimeService;
+import it.unito.tweb.catalogservice.service.CharacterService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -15,13 +18,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/anime")
+@Tag(name = "Anime", description = "API for anime catalog")
 public class AnimeController {
 
     private final AnimeService animeService;
+    private final CharacterService characterService;
 
     @Autowired
-    public AnimeController(AnimeService animeService) {
+    public AnimeController(AnimeService animeService, CharacterService characterService) {
         this.animeService = animeService;
+        this.characterService = characterService;
     }
 
     /**
@@ -82,5 +88,20 @@ public class AnimeController {
     public List<Anime> searchAnime(@RequestParam String title) {
         return animeService.getAnimeByTitle(title);
     }
+
+    /**
+     * GET /api/anime/{id}/characters
+     * Retrieve characters for a specific anime.
+     * @param id Unique ID of the anime (mal_id).
+     * @return List of characters with their roles associated with the anime.
+     */
+    @Operation(summary = "Get characters for an anime", description = "Returns a list of characters with their roles.")
+    @ApiResponse(responseCode = "200", description = "List of characters with their roles associated with the anime")
+    @GetMapping("/{id}/characters")
+    public ResponseEntity<List<CharacterRoleDTO>> getAnimeCharacters(@PathVariable Long id) {
+        List<CharacterRoleDTO> characters = characterService.getCharactersByAnimeId(id);
+        return ResponseEntity.ok(characters);
+    }
+
 
 }

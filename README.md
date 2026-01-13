@@ -11,12 +11,12 @@ Ecco i link principali per accedere all'applicazione e alla documentazione:
 ## 🗺️ Service Map (Ports)
 Riepilogo dei servizi attivi e delle relative porte:
 
-| Servizio | Tecnologia | Porta | Descrizione |
-| :--- | :--- | :--- | :--- |
+| Servizio | Tecnologia | Porta  | Descrizione |
+| :--- | :--- |:-------| :--- |
 | **Client** | Express/HBS | `3030` | Interfaccia Utente (Frontend) |
 | **API Gateway** | Express | `3000` | Punto di ingresso unico per le API |
 | **Catalog Service** | Java Spring | `8081` | Gestione Dettagli Anime (SQL) |
-| **Rating Service** | Node/Mongo | `3002` | Gestione Voti e Raccomandazioni |
+| **Rating Service** | Node/Mongo | `3001` | Gestione Voti e Raccomandazioni |
 
 ---
 
@@ -25,7 +25,7 @@ Documentazione tecnica per testare le API:
 
 * **Main Gateway (Aggregated):** [http://localhost:3000/api-docs/](http://localhost:3000/api-docs/)
 * **Spring Boot Server (Catalog):** [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html)
-* **MongoDB Server (Ratings/Recs):** [http://localhost:3002/api-docs/](http://localhost:3002/api-docs/)
+* **MongoDB Server (Ratings/Recs):** [http://localhost:3002/api-docs/](http://localhost:3001/api-docs/)
 
 ---
 

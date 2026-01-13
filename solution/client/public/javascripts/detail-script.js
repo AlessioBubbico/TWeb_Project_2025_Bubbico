@@ -2,7 +2,6 @@ let currentReviewPage = 1;
 const reviewPageSize = 5;
 let totalReviewPages = 1;
 
-// DOMContentLoaded handler
 /**
  * Initialize the detail page when DOM is ready.
  * Reads the query string for an `id`, and if present starts loading
@@ -21,6 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadReviews(animeId, 1);
     loadAverageScore(animeId);
     loadRecommendations(animeId);
+    loadCharacters(animeId);
 
     const btnPrev = document.getElementById('btn-prev-reviews');
     const btnNext = document.getElementById('btn-next-reviews');
@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 });
 
-// loadAnimeDetails function
 /**
  * Fetch anime details by id and render them into the detail container.
  *
@@ -67,7 +66,6 @@ async function loadAnimeDetails(id) {
     }
 }
 
-// loadReviews function
 /**
  * Fetch reviews for a given anime id and render them into the reviews container.
  *
@@ -135,7 +133,6 @@ async function loadReviews(id, page) {
     }
 }
 
-// loadAverageScore function
 /**
  * Fetch and display the average score for a given anime id.
  *
@@ -167,7 +164,6 @@ async function loadAverageScore(id) {
     }
 }
 
-// loadRecommendations function
 /**
  *
  * Fetch and display anime recommendations based on a given anime id.
@@ -191,7 +187,6 @@ async function loadRecommendations(id) {
         const response = await axios.get(`http://localhost:3000/api/recommendations/anime/${id}`);
         const animes = response.data;
 
-        // Se la lista è vuota, nascondi e esci
         if (!animes || animes.length === 0) {
             wrapper.style.display = 'none';
             return;
@@ -225,5 +220,58 @@ async function loadRecommendations(id) {
     } catch (error) {
         console.error("Errore caricamento raccomandazioni:", error);
         wrapper.style.display = 'none';
+    }
+}
+
+/**
+ * Fetch and display characters for a given anime id.
+ *
+ * - Calls the characters API endpoint.
+ * - Renders the characters into the `characters-container`.
+ * - If no characters are found, hides the characters section.
+ * - On error logs the error.
+ *
+ * @async
+ * @param {string} id - Anime identifier (from query string).
+ * @returns {Promise<void>}
+ */
+async function loadCharacters(id) {
+    try {
+        const response = await axios.get(`http://localhost:3000/api/catalog/anime/${id}/characters`);
+        const characters = response.data;
+
+        if (!characters || characters.length === 0) return;
+
+        const container = document.getElementById('characters-container');
+        const section = document.getElementById('characters-section');
+
+        const html = characters.map(char => `
+            <div class="card border-0 shadow-sm" style="min-width: 120px; width: 120px;">
+                <div style="position: relative;">
+                    <img src="${char.image}" 
+                         class="card-img-top rounded" 
+                         style="height: 150px; object-fit: cover;" 
+                         alt="${char.name}"
+                         onerror="this.src='https://via.placeholder.com/120x150?text=?'">
+                    
+                    <span class="badge position-absolute top-0 end-0 m-1 ${char.role === 'Main' ? 'bg-danger' : 'bg-secondary'}" 
+                          style="font-size: 0.7rem; opacity: 0.9;">
+                        ${char.role || 'Cast'}
+                    </span>
+                </div>
+                
+                <div class="card-body p-2 text-center">
+                    <p class="card-text fw-bold mb-0 text-truncate" style="font-size: 0.85rem;" title="${char.name}">
+                        ${char.name}
+                    </p>
+                </div>
+            </div>
+        `).join('');
+
+        container.innerHTML = html;
+        section.style.display = 'block';
+
+    } catch (error) {
+        console.error("Errore caricamento personaggi:", error);
     }
 }
