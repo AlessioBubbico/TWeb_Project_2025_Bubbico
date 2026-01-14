@@ -14,6 +14,7 @@ var usersRouter = require('./routes/users');
 var ratingsRouter = require('./routes/ratings');
 var catalogRouter = require('./routes/catalog');
 var recommendationsRouter = require('./routes/recommendations');
+var statsRouter = require('./routes/stats');
 
 
 
@@ -61,6 +62,7 @@ app.use('/users', usersRouter);
 app.use('/api/ratings', ratingsRouter);
 app.use('/api/catalog', catalogRouter);
 app.use('/api/recommendations', recommendationsRouter);
+app.use('/api/stats', statsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

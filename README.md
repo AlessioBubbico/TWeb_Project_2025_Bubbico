@@ -25,7 +25,7 @@ Documentazione tecnica per testare le API:
 
 * **Main Gateway (Aggregated):** [http://localhost:3000/api-docs/](http://localhost:3000/api-docs/)
 * **Spring Boot Server (Catalog):** [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html)
-* **MongoDB Server (Ratings/Recs):** [http://localhost:3002/api-docs/](http://localhost:3001/api-docs/)
+* **MongoDB Server (Ratings/Recs):** [http://localhost:3001/api-docs/](http://localhost:3001/api-docs/)
 
 ---
 

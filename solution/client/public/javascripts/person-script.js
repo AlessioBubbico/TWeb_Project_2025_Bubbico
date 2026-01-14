@@ -80,7 +80,8 @@ function renderWorksList(containerId, worksList, title) {
 
     const html = worksList.map(work => `
         <div class="col-md-2 col-4 mb-3">
-            <div class="card h-100 border-0 shadow-sm" style="cursor: pointer;" onclick="window.location.href='/detail?id=${work.animeId}'">
+            <div class="card h-100 border-0 shadow-sm" style="cursor: pointer;" onclick="window.location.href='/detail?id=${work.animeId}'" onmouseover="this.style.transform='scale(1.05)'"
+                 onmouseout="this.style.transform='scale(1)'">
                 <img src="${work.image}" class="card-img-top" style="height: 120px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/100'">
                 <div class="card-body p-2">
                     <p class="card-text small fw-bold text-truncate mb-0" title="${work.title}">${work.title}</p>

@@ -1,5 +1,13 @@
 const mongoose = require('mongoose');
 
+/* Rating Schema:
+- username: String (required)
+- anime_id: Number (required)
+- status: String (enum: ['watching', 'completed', 'on_hold', 'dropped', 'plan_to_watch'], default: 'watching')
+- score: Number (min: 0, max: 10)
+- is_rewatching: Boolean (default: false)
+- num_watched_episodes: Number (default: 0)
+*/
 const ratingSchema = new mongoose.Schema({
     username: {
         type: String,
