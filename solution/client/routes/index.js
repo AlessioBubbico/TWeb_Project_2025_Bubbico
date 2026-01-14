@@ -14,5 +14,10 @@ router.get('/detail', function(req, res, next) {
 /* GET character detail page. */
 router.get('/character', function(req, res, next) {
   res.render('character', { title: 'Character Detail' });
+})
+
+/* GET person detail page. */
+router.get('/person', function(req, res, next) {
+  res.render('person', { title: 'Person Detail' });
 });
 module.exports = router;

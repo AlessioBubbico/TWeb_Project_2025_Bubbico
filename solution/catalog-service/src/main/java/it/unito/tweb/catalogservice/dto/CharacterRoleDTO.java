@@ -1,6 +1,7 @@
 package it.unito.tweb.catalogservice.dto;
-
-// DTO for retrieving character roles in a movie or series
+/**
+ * Data Transfer Object representing a character role associated with a person.
+ */
 public interface CharacterRoleDTO {
     Integer getId();
     String getName();

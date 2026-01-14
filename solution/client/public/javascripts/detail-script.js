@@ -295,6 +295,7 @@ async function loadCharacters(id) {
  */
 async function loadStaff(id) {
     try {
+        console.log("Richiedo staff per anime:", id);
         const response = await axios.get(`http://localhost:3000/api/catalog/anime/${id}/staff`);
         const staffList = response.data;
 
@@ -304,7 +305,12 @@ async function loadStaff(id) {
         document.getElementById('staff-section').style.display = 'block';
 
         const html = staffList.map(person => `
-            <div class="card border-0 shadow-sm" style="min-width: 120px; width: 120px;">
+            <div class="card border-0 shadow-sm staff-card" 
+                 style="min-width: 120px; width: 120px; cursor: pointer; transition: transform 0.2s;" 
+                 onclick="goToPersonDetail(${person.id})"
+                 onmouseover="this.style.transform='scale(1.05)'"
+                 onmouseout="this.style.transform='scale(1)'">
+                
                 <div style="position: relative;">
                     <img src="${person.image}" 
                          class="card-img-top rounded-circle mx-auto d-block mt-2" 
@@ -340,6 +346,22 @@ function goToCharacterDetail(id) {
     console.log("Navigazione verso personaggio:", id);
     window.location.href = `/character?id=${id}`;
 }
+
+/**
+ * Navigate to the person detail page for a given person id.
+ * @param id {string} id - Person identifier.
+ *
+ */
+function goToPersonDetail(id) {
+    console.log("Navigazione verso persona:", id);
+    window.location.href = `/person?id=${id}`;
+}
+
+/**
+ *
+ * @type {goToPersonDetail}
+ */
+window.goToPersonDetail = goToPersonDetail;
 
 /**
  *

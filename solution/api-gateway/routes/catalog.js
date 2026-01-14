@@ -402,4 +402,67 @@ router.get('/character/:id', async (req, res) => {
         res.status(404).json({ error: "Character not found" });
     }
 });
+
+// GET /api/catalog/person/:id
+/**
+ * @swagger
+ * /api/catalog/person/{id}:
+ *   get:
+ *     summary: Recupera i dettagli di una persona per ID
+ *     tags:
+ *       - Catalog
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID numerico della persona
+ *     responses:
+ *       200:
+ *         description: Dettagli della persona
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Person'
+ *       404:
+ *         description: Persona non trovata
+ *       500:
+ *         description: Errore interno del server
+ *
+ * components:
+ *   schemas:
+ *     Person:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           description: ID della persona
+ *         name:
+ *           type: string
+ *           description: Nome della persona
+ *         biography:
+ *           type: string
+ *           description: Biografia o descrizione
+ *         birthday:
+ *           type: string
+ *           format: date
+ *           description: Data di nascita (YYYY-MM-DD)
+ *         img_url:
+ *           type: string
+ *           description: URL dell'immagine della persona
+ */
+
+router.get('/person/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const SERVICE_URL = 'http://localhost:8081';
+
+        const response = await axios.get(`${SERVICE_URL}/api/persons/${id}`);
+        res.json(response.data);
+    } catch (error) {
+        console.error("Errore Gateway Person Detail:", error.message);
+        res.status(404).json({ error: "Person not found" });
+    }
+});
 module.exports = router;
