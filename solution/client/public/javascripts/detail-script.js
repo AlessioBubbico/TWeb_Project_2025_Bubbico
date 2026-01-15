@@ -1,3 +1,12 @@
+/** @fileoverview Detail page script.
+ *
+ * This script handles the loading and rendering of anime details,
+ * reviews, average score, recommendations, characters, staff, and statistics
+ * on the anime detail page. It fetches data from the API Gateway
+ * and uses Handlebars templates for rendering.
+ *
+ * @author Alessio Bubbico
+ */
 let currentReviewPage = 1;
 const reviewPageSize = 5;
 let totalReviewPages = 1;
@@ -103,22 +112,15 @@ async function loadReviews(id, page) {
             return;
         }
 
-
         const source = document.getElementById('reviews-template').innerHTML;
         const template = Handlebars.compile(source);
         container.innerHTML = template({ reviews: data });
 
-        /*const reviewsList = response.data.data ? response.data.data : response.data;
-        const source = document.getElementById('reviews-template').innerHTML;
-        const template = Handlebars.compile(source);
-
-        container.innerHTML = template({ reviews: reviewsList });*/
 
         if (meta && meta.totalPages > 1) {
             paginationContainer.style.display = 'flex';
 
-
-            currentReviewPage = meta.page; // o page (parametro)
+            currentReviewPage = meta.page;
             totalReviewPages = meta.totalPages;
 
             document.getElementById('review-current-page').innerText = currentReviewPage;
@@ -174,7 +176,7 @@ async function loadAverageScore(id) {
  * - Renders the recommended animes into the `reco-container`.
  * - If no recommendations are found, hides the recommendations section.
  * - On error logs the error and hides the recommendations section.
- * * @async
+ * @async
  * @param {string} id - Anime identifier (from query string).
  * @returns {Promise<void>}
  *

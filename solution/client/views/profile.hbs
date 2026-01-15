@@ -1,0 +1,74 @@
+<!-- Profile Page Template -->
+<div class="container mt-5">
+    <button onclick="history.back()" class="btn btn-outline-secondary mb-4">
+        <i class="bi bi-arrow-left"></i> Torna indietro
+    </button>
+    <div id="profile-loading" class="text-center">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <div id="profile-content" style="display: none;">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        <img id="profile-image" src="https://via.placeholder.com/150" class="rounded-circle img-thumbnail" style="width: 120px; height: 120px; object-fit: cover;">
+                    </div>
+                    <div class="col-md-10">
+                        <h2 id="profile-username" class="fw-bold mb-1">Username</h2>
+                        <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill"></i> <span id="profile-location">Unknown</span></p>
+                        <div class="d-flex gap-3 text-small">
+                            <span class="badge bg-light text-dark border">Birthday: <span id="profile-birthday">-</span></span>
+                            <span class="badge bg-light text-dark border">Joined: <span id="profile-joined">-</span></span>
+                            <span class="badge bg-light text-dark border">Gender: <span id="profile-gender">-</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white fw-bold">Anime Stats</div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col">
+                                <h4 id="stat-watching" class="fw-bold text-success">0</h4>
+                                <small class="text-muted">Watching</small>
+                            </div>
+                            <div class="col">
+                                <h4 id="stat-completed" class="fw-bold text-primary">0</h4>
+                                <small class="text-muted">Completed</small>
+                            </div>
+                            <div class="col">
+                                <h4 id="stat-onhold" class="fw-bold text-warning">0</h4>
+                                <small class="text-muted">On Hold</small>
+                            </div>
+                            <div class="col">
+                                <h4 id="stat-dropped" class="fw-bold text-danger">0</h4>
+                                <small class="text-muted">Dropped</small>
+                            </div>
+                            <div class="col">
+                                <h4 id="stat-plan" class="fw-bold text-secondary">0</h4>
+                                <small class="text-muted">Plan to Watch</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="favs-section">
+            <h4 class="mb-3">Favorites</h4>
+            <p class="text-muted">Coming soon...</p>
+        </div>
+
+    </div>
+
+    <div id="profile-error" class="alert alert-danger mt-4" style="display: none;">
+        Utente non trovato o errore nel caricamento.
+    </div>
+</div>
+
+<script src="/javascripts/profile-script.js"></script>

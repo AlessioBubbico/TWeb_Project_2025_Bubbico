@@ -73,7 +73,6 @@ router.get('/anime/:id', async function(req, res, next) {
         const animeId = req.params.id;
         const queryParams = req.query; // Prende ?page=1&limit=20
 
-        // Chiamata Axios verso il microservizio
         const response = await axios.get(`${RATING_SERVICE_URL}/ratings/anime/${animeId}`, {
             params: queryParams
         });

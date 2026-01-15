@@ -5,7 +5,7 @@ const Rating = require('../models/Rating');
  *
  * This function retrieves all ratings for a given anime ID,
  * with optional pagination support via query parameters.
- * * @param {Object} req - The request object, containing the anime ID in req.params.id
+ * @param {Object} req - The request object, containing the anime ID in req.params.id
  * @param {Object} res - The response object used to send back the result
  *
  * */
@@ -51,7 +51,7 @@ exports.getRatingsByAnime = async (req, res) => {
  * Function 2: Create a new rating
  *
  * This function creates a new rating document in the database
- *  @param {Object} req - The request object, containing the rating data in req.body
+ * @param {Object} req - The request object, containing the rating data in req.body
  * @param {Object} res - The response object used to send back the result
  *
  * */

@@ -1,11 +1,13 @@
 const mongoose = require('mongoose');
 
-/* Schema for storing recommendations related to anime/manga.
-   Each document represents a recommendation relationship between two items,
-   identified by their MyAnimeList IDs (mal_id and recommendation_mal_id).
-   The recommendation_count field tracks how many times this recommendation
-   has been made.
-*/
+/**
+ * Schema for storing anime recommendations.
+ * Each document represents a recommendation relationship between two anime,
+ * identified by their MyAnimeList IDs (mal_id and recommendation_mal_id).
+ * The schema includes a count of how many times the recommendation has been made.
+ *
+ * @type {module:mongoose.Schema<any, Model<any, any, any, any>, {}, {}, {}, {}, {collection: string}, {mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, HydratedDocument<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, AddDefaultId<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, {}, {collection: string}> & {}, {}, AddDefaultId<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, {}, {collection: string}>, IsItRecordAndNotAny<any> extends true ? any : {mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, ResolveSchemaOptions<{collection: string}>>, SchemaDefinition<SchemaDefinitionType<any>, any, HydratedDocument<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, AddDefaultId<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, {}, {collection: string}> & {}, {}, AddDefaultId<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, {}, {collection: string}>, IsItRecordAndNotAny<any> extends true ? any : {mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}, ResolveSchemaOptions<{collection: string}>>>, IsItRecordAndNotAny<any> extends true ? any : Default__v<Require_id<BufferToBinary<FlattenMaps<{mal_id: {type: Number | NumberConstructor, required: boolean, index: boolean}, recommendation_mal_id: {type: Number | NumberConstructor, required: boolean}, recommendation_count: {type: Number | NumberConstructor, default: number}}>>>>>}
+ */
 const RecommendationSchema = new mongoose.Schema({
     mal_id: { type: Number, required: true, index: true },
     recommendation_mal_id: { type: Number, required: true },
