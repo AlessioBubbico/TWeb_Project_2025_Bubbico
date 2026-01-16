@@ -1,0 +1,36 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-person-circle display-1 text-primary"></i>
+                    </div>
+                    <h2 class="mb-3 fw-bold">Bentornato!</h2>
+                    <p class="text-muted mb-4">Inserisci il tuo username per accedere.</p>
+
+                    <form id="login-form">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="usernameInput" placeholder="Username" required>
+                            <label for="usernameInput">Username (es. Xinil)</label>
+                        </div>
+
+                        <div id="login-error" class="alert alert-danger d-none my-2" role="alert">
+                            <i class="bi bi-exclamation-triangle"></i> Utente non trovato.
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-2">
+                            Accedi
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-3 text-muted">
+                <small>Usa uno username esistente nel database (es. <code>Xinil</code>, <code>Pollutle</code>)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/javascripts/login-script.js"></script>

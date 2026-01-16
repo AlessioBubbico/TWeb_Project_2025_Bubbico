@@ -38,4 +38,12 @@ router.get('/person', function(req, res, next) {
 router.get('/profile', function(req, res, next) {
   res.render('profile', { title: 'User Detail' });
 });
+
+/**
+ * GET login page.
+ * Renders the login view with the title 'Login'.
+ */
+router.get('/login', function(req, res, next) {
+  res.render('login', { title: 'Login' });
+});
 module.exports = router;

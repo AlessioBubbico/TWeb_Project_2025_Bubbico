@@ -11,19 +11,37 @@ const RATING_SERVICE_URL = 'http://localhost:3001';
  *   schemas:
  *     Rating:
  *       type: object
+ *       required:
+ *         - username
+ *         - anime_id
+ *         - score
  *       properties:
- *         _id:
+ *         username:
  *           type: string
- *           description: The auto-generated id of the rating
+ *           description: Nome utente (es. user-788)
  *         anime_id:
  *           type: integer
- *           description: The ID of the anime
+ *           description: ID dell'anime
+ *         status:
+ *           type: string
+ *           description: Stato di visione
+ *           enum: [watching, completed, on_hold, dropped, plan_to_watch]
  *         score:
  *           type: integer
- *           description: The score given (1-10)
- *         user_id:
+ *           description: Voto da 1 a 10
+ *         is_rewatching:
+ *           type: boolean
+ *           description: Se l'utente sta riguardando l'anime
+ *         num_watched_episodes:
  *           type: integer
- *           description: The user ID
+ *           description: Numero di episodi visti
+ *       example:
+ *         username: "user-788"
+ *         anime_id: 30276
+ *         status: "watching"
+ *         score: 7
+ *         is_rewatching: false
+ *         num_watched_episodes: 3
  */
 
 /**
@@ -131,4 +149,33 @@ router.get('/anime/:id/average', async function(req, res, next) {
     }
 });
 
+/**
+ * @swagger
+ * /api/ratings:
+ *   post:
+ *     summary: Add a new rating
+ *     tags:
+ *       - Ratings
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Rating'
+ *     responses:
+ *       201:
+ *         description: Rating created successfully
+ *       400:
+ *         description: Invalid input data
+ *
+ */
+router.post('/', async (req, res) => {
+    try {
+
+        const response = await axios.post('http://127.0.0.1:3001/ratings', req.body);
+        res.json(response.data);
+    } catch (error) {
+        res.status(500).json({ error: "Errore Gateway Rating" });
+    }
+});
 module.exports = router;

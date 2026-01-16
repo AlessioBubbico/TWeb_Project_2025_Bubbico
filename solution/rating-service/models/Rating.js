@@ -28,7 +28,7 @@ const ratingSchema = new mongoose.Schema({
         max: 10
     },
     is_rewatching: {
-        type: Number,
+        type: Boolean,
         default: false
     },
     num_watched_episodes: {
@@ -37,4 +37,5 @@ const ratingSchema = new mongoose.Schema({
     }
 });
 
+ratingSchema.index({ anime_id: 1, username: 1 }, { unique: false });
 module.exports = mongoose.model('Rating', ratingSchema);

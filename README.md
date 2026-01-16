@@ -31,14 +31,23 @@ Documentazione tecnica per testare le API:
 
 ## 🗄️ Database Setup
 
-### MongoDB Indexes
-Per migliorare le performance delle query, esegui questi comandi nella shell di Mongo (`mongosh`) o su Compass:
+### MongoDB Indexes & Performance
+Per garantire che il sistema gestisca milioni di voti senza rallentamenti, è **fondamentale** creare i seguenti indici.
+Puoi eseguire questi comandi nella shell di Mongo (`mongosh`) o direttamente dentro MongoDB Compass (Tab "Indexes").
 
 ```javascript
 use anime_ratings
 
-// Indice per ordinare velocemente i voti per anime
-db.ratings.createIndex({ anime_id: 1, score: -1 })
+// 1. Performance Liste & Ordinamento
+// Serve per paginare velocemente le recensioni (ordinate per voto)
+db.ratings.createIndex({ anime_id: 1, score: -1 });
 
-// Indice per le raccomandazioni (opzionale ma consigliato)
-db.recommendations.createIndex({ mal_id: 1 })
+// 2. Unicità Voto & Velocità Inserimento (CRITICO)
+// Fondamentale per:
+// - Impedire che un utente voti due volte lo stesso anime.
+// - Rendere istantanea la verifica "l'utente ha già votato?".
+// - Eliminare i rallentamenti durante il salvataggio (upsert).
+db.ratings.createIndex({ anime_id: 1, username: 1 }, { unique: true });
+
+// 3. Raccomandazioni (Opzionale)
+db.recommendations.createIndex({ mal_id: 1 });

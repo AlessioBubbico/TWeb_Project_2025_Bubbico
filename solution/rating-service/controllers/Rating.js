@@ -47,26 +47,62 @@ exports.getRatingsByAnime = async (req, res) => {
     }
 };
 
-/**
- * Function 2: Create a new rating
- *
- * This function creates a new rating document in the database
- * @param {Object} req - The request object, containing the rating data in req.body
- * @param {Object} res - The response object used to send back the result
- *
- * */
 exports.createRating = async (req, res) => {
     try {
-        // create a new Rating instance with the request body
-        // Mongoose will validate according to the schema
-        const newRating = new Rating(req.body);
+        console.log("Backend: Ricevuto payload:", req.body);
 
-        // save the new rating to the database
-        const savedRating = await newRating.save();
+        const {
+            anime_id,
+            username,
+            score,
+            status,
+            num_watched_episodes,
+            is_rewatching
+        } = req.body;
+
+        if (!anime_id || !username || !score) {
+            return res.status(400).json({ error: "Dati mancanti: anime_id, username e score sono obbligatori." });
+        }
+
+        const ratingData = {
+            anime_id: parseInt(anime_id),
+            username: username,
+            score: parseInt(score),
+            status: status,
+            num_watched_episodes: parseInt(num_watched_episodes) || 0,
+            is_rewatching: is_rewatching || false
+        };
 
 
+        const savedRating = await Rating.findOneAndUpdate(
+            { anime_id: ratingData.anime_id, username: ratingData.username }, // Criterio di ricerca
+            { $set: ratingData }, // Dati da aggiornare
+            { new: true, upsert: true } // Opzioni: ritorna il nuovo e crea se non esiste
+        );
+
+        /* // 4. AGGIORNAMENTO STATISTICHE (Opzionale)
+        // Se hai il modello Stats configurato, puoi decommentare questa parte:
+
+        if (typeof Stats !== 'undefined') {
+            await Stats.findOneAndUpdate(
+                { mal_id: ratingData.anime_id },
+                {
+                    $inc: {
+                        total: 1,
+                        [`score_${ratingData.score}_votes`]: 1,
+                        [ratingData.status]: 1
+                    }
+                },
+                { upsert: true }
+            );
+        }
+        */
+
+        console.log("Salvataggio riuscito:", savedRating);
         res.status(201).json(savedRating);
+
     } catch (err) {
+        console.error("Errore salvataggio rating:", err);
         res.status(400).json({ error: err.message });
     }
 };

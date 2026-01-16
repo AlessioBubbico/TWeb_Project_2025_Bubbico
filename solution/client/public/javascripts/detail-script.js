@@ -47,6 +47,50 @@ document.addEventListener('DOMContentLoaded', async () => {
             loadReviews(animeId, currentReviewPage + 1);
         }
     });
+
+    // 1. GESTIONE VISIBILITÀ FORM (Solo se loggato)
+    const session = localStorage.getItem('user_session');
+    const ratingSection = document.getElementById('add-rating-section');
+
+    if (session && ratingSection) {
+        ratingSection.style.display = 'block';
+    }
+
+    // 2. GESTIONE INVIO VOTO
+    const ratingForm = document.getElementById('rating-form');
+    if (ratingForm) {
+        ratingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!session) return alert("Devi essere loggato per votare!");
+
+            const user = JSON.parse(session);
+
+            // Costruiamo il JSON per la collezione 'ratings' di Mongo
+            // Nota: usiamo 'animeId' che è già definito all'inizio dello script (riga 25)
+            const payload = {
+                anime_id: parseInt(animeId),
+                username: user.username,
+                status: document.getElementById('rating-status').value,
+                score: parseInt(document.getElementById('rating-score').value),
+                num_watched_episodes: parseInt(document.getElementById('rating-episodes').value) || 0,
+                is_rewatching: false // Default
+            };
+
+            console.log("Invio Rating Payload:", payload);
+
+            try {
+                // Assicurati che il Gateway (localhost:3000) abbia la rotta POST /api/ratings
+                await axios.post('http://localhost:3000/api/ratings', payload);
+
+                alert("Voto salvato con successo!");
+                window.location.reload(); // Ricarica la pagina per aggiornare stats e recensioni
+            } catch (error) {
+                console.error("Errore salvataggio voto:", error);
+                alert("Errore durante il salvataggio.");
+            }
+        });
+    }
 });
 
 /**
@@ -352,6 +396,7 @@ function goToCharacterDetail(id) {
 
 /**
  * Navigate to the person detail page for a given person id.
+ *
  * @param id {string} id - Person identifier.
  *
  */
@@ -423,3 +468,4 @@ async function loadStats(id) {
         // Se fallisce, il box rimane nascosto (display: none), quindi nessun danno visivo
     }
 }
+
