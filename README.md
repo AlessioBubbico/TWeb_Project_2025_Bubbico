@@ -33,7 +33,8 @@ Documentazione tecnica per testare le API:
 
 ### MongoDB Indexes & Performance
 Per garantire che il sistema gestisca milioni di voti senza rallentamenti, è **fondamentale** creare i seguenti indici.
-Puoi eseguire questi comandi nella shell di Mongo (`mongosh`) o direttamente dentro MongoDB Compass (Tab "Indexes").
+Possono essere eseguiti nella shell di Mongo (`mongosh`), direttamente dentro MongoDB Compass (Tab "Indexes") o come in questo caso nei file all'interno della cartella models del server "rating-server".
+Sono ottimizzati per le operazioni più critiche del sistema di votazione e raccomandazione.
 
 ```javascript
 use anime_ratings
@@ -50,4 +51,5 @@ db.ratings.createIndex({ anime_id: 1, score: -1 });
 db.ratings.createIndex({ anime_id: 1, username: 1 }, { unique: true });
 
 // 3. Raccomandazioni (Opzionale)
+// Migliora le performance delle raccomandazioni basate su mal_id
 db.recommendations.createIndex({ mal_id: 1 });

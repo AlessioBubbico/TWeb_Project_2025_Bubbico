@@ -1,5 +1,6 @@
 package it.unito.tweb.catalogservice.service;
 
+import it.unito.tweb.catalogservice.dto.CharacterVoiceDTO;
 import it.unito.tweb.catalogservice.dto.PersonFullDTO;
 import it.unito.tweb.catalogservice.dto.StaffDTO;
 import it.unito.tweb.catalogservice.dto.WorkDTO;
@@ -55,5 +56,14 @@ public class PersonService {
 
         // 3. Impacchetta tutto
         return new PersonFullDTO(person, altNames, staffWorks, voiceWorks);
+    }
+
+    /**
+     * Retrieve a list of voice actors associated with a specific character by its ID.
+     * @param charId Unique ID of the character.
+     * @return List of CharacterVoiceDTO representing the voice actors.
+     */
+    public List<CharacterVoiceDTO> getVoiceActors(Integer charId) {
+        return personRepository.findVoiceActorsByCharacterId(charId);
     }
 }

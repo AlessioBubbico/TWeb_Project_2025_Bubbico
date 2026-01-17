@@ -465,4 +465,38 @@ router.get('/person/:id', async (req, res) => {
         res.status(404).json({ error: "Person not found" });
     }
 });
+
+/**
+ * @swagger
+ * /api/catalog/character/{id}/voices:
+ *   get:
+ *     summary: Retrieve voice actors for a specific character
+ *     tags:
+ *       - Catalog
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The numeric ID of the character
+ *     responses:
+ *       200:
+ *         description: List of voice actors
+ */
+
+router.get('/character/:id/voices', async (req, res) => {
+    try {
+        const charId = req.params.id;
+        const SERVICE_URL = 'http://localhost:8081';
+
+        const response = await axios.get(`${SERVICE_URL}/api/persons/${charId}/voices`);
+
+        res.json(response.data);
+    } catch (error) {
+        console.error("Errore Gateway Character Voices:", error.message);
+
+        res.json([]);
+    }
+});
 module.exports = router;

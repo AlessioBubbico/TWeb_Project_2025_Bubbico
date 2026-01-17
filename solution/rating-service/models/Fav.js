@@ -11,4 +11,16 @@ const favSchema = new mongoose.Schema({
     id: Number
 });
 
+/**
+ * Index to optimize queries filtering by username.
+ * Also ensures uniqueness of favorite items per user.
+ * @type {IndexOptions}
+ */
+favSchema.index({ username: 1 });
+
+/**
+ * Unique index to prevent duplicate favorite entries for the same user and item.
+ * @type {IndexOptions}
+ */
+favSchema.index({ username: 1, anime_id: 1 }, { unique: true });
 module.exports = mongoose.model('Fav', favSchema, 'favs');
