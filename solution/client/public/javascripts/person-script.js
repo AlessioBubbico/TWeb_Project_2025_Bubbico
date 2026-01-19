@@ -6,34 +6,31 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         const response = await axios.get(`http://localhost:3000/api/catalog/person/${id}`);
-        // NOTA: Ora i dati della persona sono dentro response.data.person
+
         const fullData = response.data;
         const p = fullData.person;
 
         console.log("Dati completi:", fullData);
 
-        // --- 1. DATI PERSONALI ---
         document.title = p.name + " - AnimeApp";
         document.getElementById('person-name').innerText = p.name;
 
-        // Immagine
+
         const imgElement = document.getElementById('person-image');
         if (imgElement) imgElement.src = p.imageUrl || 'https://via.placeholder.com/250?text=No+Image';
 
-        // Nomi Alternativi
         const altNamesElem = document.getElementById('person-native-name');
         if (altNamesElem) {
-            // Uniamo i nomi alternativi se ci sono
+
             if (fullData.alternateNames && fullData.alternateNames.length > 0) {
                 altNamesElem.innerText = fullData.alternateNames.join(", ");
                 altNamesElem.style.fontSize = "1.2rem";
             } else {
-                // Fallback su family+given name
                 altNamesElem.innerText = `${p.familyName || ''} ${p.givenName || ''}`;
             }
         }
 
-        // Info Base
+
         if(document.getElementById('person-location'))
             document.getElementById('person-location').innerText = p.relevantLocation || "Sconosciuto";
 
@@ -46,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if(document.getElementById('person-about'))
             document.getElementById('person-about').innerText = p.about || "Nessuna biografia disponibile.";
 
-        // Sito Web
+
         const websiteSection = document.getElementById('website-section');
         const websiteBtn = document.getElementById('person-website');
         if (websiteSection && websiteBtn) {
@@ -58,7 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
-        // --- 2. GENERAZIONE LISTA LAVORI (Staff & Voice) ---
+
         renderWorksList('staff-works-container', fullData.staffPositions, 'Staff Works');
         renderWorksList('voice-works-container', fullData.voiceRoles, 'Voice Acting Roles');
 

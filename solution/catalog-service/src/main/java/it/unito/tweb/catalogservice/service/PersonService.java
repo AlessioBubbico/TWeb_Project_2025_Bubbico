@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class PersonService {
@@ -45,25 +46,35 @@ public class PersonService {
      * @return PersonFullDTO containing all details of the person.
      */
     public PersonFullDTO getPersonFullDetails(Integer id) {
-        // 1. Recupera la persona base
+
         Person person = personRepository.findById(id).orElse(null);
         if (person == null) return null;
 
-        // 2. Recupera le liste collegate
         List<String> altNames = personRepository.findAlternateNames(id);
         List<WorkDTO> staffWorks = personRepository.findStaffWorks(id);
         List<WorkDTO> voiceWorks = personRepository.findVoiceWorks(id);
 
-        // 3. Impacchetta tutto
         return new PersonFullDTO(person, altNames, staffWorks, voiceWorks);
     }
 
     /**
      * Retrieve a list of voice actors associated with a specific character by its ID.
+     * FILTERS DUPLICATES (same person appearing multiple times).
      * @param charId Unique ID of the character.
      * @return List of CharacterVoiceDTO representing the voice actors.
      */
     public List<CharacterVoiceDTO> getVoiceActors(Integer charId) {
-        return personRepository.findVoiceActorsByCharacterId(charId);
+
+        List<CharacterVoiceDTO> rawList = personRepository.findVoiceActorsByCharacterId(charId);
+
+        return rawList.stream()
+                .collect(Collectors.toMap(
+                        CharacterVoiceDTO::getId,
+                        dto -> dto,
+                        (existing, replacement) -> existing
+                ))
+                .values()
+                .stream()
+                .collect(Collectors.toList());
     }
 }
