@@ -7,7 +7,7 @@ const pageSize = 12;
  * - Binds event delegation for detail buttons.
  * - Wires search, reset and pagination controls.
  * - Starts initial load of the anime listing.
- *
+ * @param {Event} event
  * @returns {void}
  */
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('anime-container');
     if (!container) return;
 
-    // Event delegation click handler (inside DOMContentLoaded)
     /**
      * Handle clicks delegated from the `anime-container`.
      * - Finds the closest `.btn-detail` target and navigates to the detail page.
@@ -67,8 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
         loadAnime(0);
     });
 
-
-    // performSearch function
     /**
      * Perform a search by anime title and render results.
      * - Shows a loading spinner and calls the search API with `title` param.
@@ -128,7 +125,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// renderAnime function
 /**
  * Render a list of anime cards into the `anime-container` using Handlebars.
  *
@@ -142,7 +138,6 @@ function renderAnime(animeList) {
     container.innerHTML = template({ animes: animeList });
 }
 
-// loadAnime function
 /**
  * Load a paginated page of anime for the home listing.
  * - Requests the catalog API with `page` and `size` params.

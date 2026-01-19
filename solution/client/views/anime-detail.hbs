@@ -19,14 +19,22 @@
     </div>
     <hr>
 
-    <div id="staff-section" class="mb-4" style="display: none;">
+    {{!-- Usa il Partial per lo Staff --}}
+    {{> people-section
+            sectionId="staff-section"
+            containerId="staff-container"
+            title="Staff di Produzione"
+            iconClass="bi bi-camera-reels text-success"
+    }}
+
+   <!-- <div id="staff-section" class="mb-4" style="display: none;">
         <h4 class="mb-3">
             <i class="bi bi-camera-reels text-success"></i> Staff di Produzione
         </h4>
 
         <div id="staff-container" class="d-flex flex-nowrap overflow-auto pb-3" style="gap: 15px;">
         </div>
-    </div>
+    </div> -->
     <hr>
 
     <div id="reco-wrapper" class="row mt-4 mb-4" style="display: none;">
@@ -42,7 +50,8 @@
             </div>
         </div>
     </div>
-
+    <hr>
+    {{> rating-form}}
     <hr>
     <div class="row">
         <div class="col-12">

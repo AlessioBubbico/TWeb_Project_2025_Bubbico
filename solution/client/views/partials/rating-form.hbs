@@ -1,0 +1,50 @@
+<div id="add-rating-section" class="card shadow-sm mb-4 border-primary" style="display: none;">
+    <div class="card-header bg-primary text-white fw-bold">
+        <i class="bi bi-star-fill"></i> Aggiungi il tuo voto
+    </div>
+    <div class="card-body">
+        <form id="rating-form">
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label for="rating-status" class="form-label small text-muted">Stato</label>
+                    <select class="form-select" id="rating-status" required>
+                        <option value="watching">Watching</option>
+                        <option value="completed">Completed</option>
+                        <option value="on_hold">On Hold</option>
+                        <option value="dropped">Dropped</option>
+                        <option value="plan_to_watch">Plan to Watch</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="rating-score" class="form-label small text-muted">Voto (1-10)</label>
+                    <select class="form-select" id="rating-score" required>
+                        <option value="0" selected>Seleziona...</option>
+                        <option value="10">(10) Masterpiece</option>
+                        <option value="9">(9) Great</option>
+                        <option value="8">(8) Very Good</option>
+                        <option value="7">(7) Good</option>
+                        <option value="6">(6) Fine</option>
+                        <option value="5">(5) Average</option>
+                        <option value="4">(4) Bad</option>
+                        <option value="3">(3) Very Bad</option>
+                        <option value="2">(2) Horrible</option>
+                        <option value="1">(1) Appalling</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="rating-episodes" class="form-label small text-muted">Episodi Visti</label>
+                    <input type="number" class="form-control" id="rating-episodes" placeholder="0" min="0">
+                </div>
+
+                <div class="col-12 text-end mt-2">
+                    <button type="submit" class="btn btn-primary">
+                        Salva Rating <i class="bi bi-send"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

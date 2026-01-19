@@ -1,5 +1,6 @@
 package it.unito.tweb.catalogservice.repository;
 
+import it.unito.tweb.catalogservice.dto.CharacterVoiceDTO;
 import it.unito.tweb.catalogservice.dto.StaffDTO;
 import it.unito.tweb.catalogservice.dto.WorkDTO;
 import it.unito.tweb.catalogservice.model.Person;
@@ -80,4 +81,21 @@ public interface PersonRepository extends JpaRepository<Person, Integer> {
         LIMIT 50
         """, nativeQuery = true)
     List<WorkDTO> findVoiceWorks(@Param("personId") Integer personId);
+
+    /* Retrieves voice actors for a specific character.
+     * Joins person_voice_works with person_details.
+     * Orders results by language.
+     *
+     */
+    @Query(value = """
+        SELECT w.language as language,
+               p.person_mal_id as id,
+               p.name as name,
+               p.image_url as image
+        FROM person_voice_works w
+        JOIN person_details p ON w.person_mal_id = p.person_mal_id
+        WHERE w.character_mal_id = :charId
+        ORDER BY w.language ASC
+        """, nativeQuery = true)
+    List<CharacterVoiceDTO> findVoiceActorsByCharacterId(@Param("charId") Integer charId);
 }
