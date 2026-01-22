@@ -1,7 +1,6 @@
 /**
  * Script for Character Detail Page
  * Loads character info and voice actors dynamically
- * Author: Alessio Bubbico
  *
  */
 document.addEventListener('DOMContentLoaded', async () => {

@@ -13,8 +13,6 @@ exports.getRatingsByAnime = async (req, res) => {
     try {
         const animeId = parseInt(req.params.id);
 
-        // Read pagination parameters from query string
-        // if not provided, default to page 1 and limit 20
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 20;
         const skip = (page - 1) * limit;
@@ -25,11 +23,10 @@ exports.getRatingsByAnime = async (req, res) => {
 
         const ratings = await Rating.find({ anime_id: animeId })
             .lean()
-            .sort({ score: -1 }) // sort by score descending
-            .skip(skip)          // skip
-            .limit(limit);       // Limit the number of results per page
+            .sort({ score: -1 })
+            .skip(skip)
+            .limit(limit);
 
-        // return total count for pagination metadata
         const totalDocs = await Rating.countDocuments({ anime_id: animeId });
 
         res.status(200).json({
@@ -73,11 +70,10 @@ exports.createRating = async (req, res) => {
             is_rewatching: is_rewatching || false
         };
 
-
         const savedRating = await Rating.findOneAndUpdate(
-            { anime_id: ratingData.anime_id, username: ratingData.username }, // Criterio di ricerca
-            { $set: ratingData }, // Dati da aggiornare
-            { new: true, upsert: true } // Opzioni: ritorna il nuovo e crea se non esiste
+            { anime_id: ratingData.anime_id, username: ratingData.username },
+            { $set: ratingData },
+            { new: true, upsert: true }
         );
 
         /* // 4. AGGIORNAMENTO STATISTICHE (Opzionale)
@@ -125,32 +121,30 @@ exports.getAnimeAverageScore = async (req, res) => {
             return res.status(400).json({ error: "Anime ID must be a valid number." });
         }
 
-        // Use MongoDB Aggregation Pipeline to calculate the average efficiently
         const result = await Rating.aggregate([
             {
-                // Step 1: Filter documents by anime_id (Uses the index we created!)
+
                 $match: { anime_id: animeId }
             },
             {
-                // Step 2: Group them together and calculate metrics
+
                 $group: {
-                    _id: "$anime_id", // Group by anime_id
-                    averageScore: { $avg: "$score" }, // Calculate average of 'score' field
-                    totalVotes: { $sum: 1 } // Count total number of ratings
+                    _id: "$anime_id",
+                    averageScore: { $avg: "$score" },
+                    totalVotes: { $sum: 1 }
                 }
             },
             {
-                // Step 3: Format the output (Optional, rounds the score)
+
                 $project: {
-                    _id: 0, // Exclude the internal _id
+                    _id: 0,
                     anime_id: "$_id",
-                    average_score: { $round: ["$averageScore", 2] }, // Round to 2 decimal places
+                    average_score: { $round: ["$averageScore", 2] },
                     total_votes: "$totalVotes"
                 }
             }
         ]);
 
-        // If no ratings are found, return a default object
         if (result.length === 0) {
             return res.status(200).json({
                 anime_id: animeId,

@@ -165,7 +165,7 @@ async function loadAnime(pageNumber) {
         });
 
         const rawData = response.data;
-        // Normalize response: if `response.data.content` exists use it, otherwise use `response.data`
+
         const listaAnime = rawData.content ? rawData.content : rawData;
         const totalPages = rawData.totalPages || 1;
 

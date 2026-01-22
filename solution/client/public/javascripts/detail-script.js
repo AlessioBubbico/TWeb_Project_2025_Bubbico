@@ -48,7 +48,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // 1. GESTIONE VISIBILITÀ FORM (Solo se loggato)
     const session = localStorage.getItem('user_session');
     const ratingSection = document.getElementById('add-rating-section');
 
@@ -56,7 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ratingSection.style.display = 'block';
     }
 
-    // 2. GESTIONE INVIO VOTO
+
     const ratingForm = document.getElementById('rating-form');
     if (ratingForm) {
         ratingForm.addEventListener('submit', async (e) => {
@@ -66,8 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const user = JSON.parse(session);
 
-            // Costruiamo il JSON per la collezione 'ratings' di Mongo
-            // Nota: usiamo 'animeId' che è già definito all'inizio dello script (riga 25)
+
             const payload = {
                 anime_id: parseInt(animeId),
                 username: user.username,
@@ -80,11 +78,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             console.log("Invio Rating Payload:", payload);
 
             try {
-                // Assicurati che il Gateway (localhost:3000) abbia la rotta POST /api/ratings
+
                 await axios.post('http://localhost:3000/api/ratings', payload);
 
                 alert("Voto salvato con successo!");
-                window.location.reload(); // Ricarica la pagina per aggiornare stats e recensioni
+                window.location.reload();
             } catch (error) {
                 console.error("Errore salvataggio voto:", error);
                 alert("Errore durante il salvataggio.");
@@ -430,19 +428,15 @@ window.goToCharacterDetail = goToCharacterDetail;
  */
 async function loadStats(id) {
     try {
-        // Chiamata al Gateway
         const response = await axios.get(`http://localhost:3000/api/stats/${id}`);
         const s = response.data;
 
         if (!s) return;
 
-        // Mostra il pannello (che era nascosto)
         document.getElementById('stats-section').style.display = 'block';
 
-        // Helper per formattare i numeri con le virgole (es. 1200 -> 1,200)
         const fmt = (num) => num ? num.toLocaleString() : "0";
 
-        // 1. Popola i testi
         document.getElementById('stat-total').innerText = fmt(s.total);
         document.getElementById('stat-watching-val').innerText = fmt(s.watching);
         document.getElementById('stat-completed-val').innerText = fmt(s.completed);
@@ -450,13 +444,12 @@ async function loadStats(id) {
         document.getElementById('stat-dropped-val').innerText = fmt(s.dropped);
         document.getElementById('stat-plan-val').innerText = fmt(s.plan_to_watch);
 
-        // 2. Calcola le percentuali per le barre
-        const total = s.total || 1; // Evita divisione per zero
 
-        // Funzione rapida per calcolare %
+        const total = s.total || 1;
+
         const getPct = (val) => ((val || 0) / total * 100) + '%';
 
-        // 3. Imposta la larghezza delle barre (CSS width)
+
         document.getElementById('bar-watching').style.width = getPct(s.watching);
         document.getElementById('bar-completed').style.width = getPct(s.completed);
         document.getElementById('bar-onhold').style.width = getPct(s.on_hold);
@@ -465,7 +458,6 @@ async function loadStats(id) {
 
     } catch (error) {
         console.error("Errore caricamento statistiche:", error);
-        // Se fallisce, il box rimane nascosto (display: none), quindi nessun danno visivo
     }
 }
 

@@ -137,7 +137,6 @@ async function fetchDetails(list, type) {
         try {
             let url = '';
 
-            // A. Decidiamo l'URL in base al tipo
             if (type === 'anime') url = `http://localhost:3000/api/catalog/anime/${item.id}`;
             if (type === 'character') url = `http://localhost:3000/api/catalog/character/${item.id}`;
             if (type === 'people') url = `http://localhost:3000/api/catalog/person/${item.id}`;
@@ -145,7 +144,6 @@ async function fetchDetails(list, type) {
             const res = await axios.get(url);
             let d = res.data;
 
-            // B. "Puliamo" i dati per avere sempre {id, name, image}
             let name = "Sconosciuto";
             let image = "https://via.placeholder.com/150";
 
@@ -158,7 +156,7 @@ async function fetchDetails(list, type) {
                 image = d.image || d.imageUrl;
             }
             else if (type === 'people') {
-                // Gestione specifica per le persone (che a volte sono annidate)
+
                 if (d.person) d = d.person;
                 name = d.name || (d.familyName ? d.givenName + ' ' + d.familyName : 'Name');
                 image = d.imageUrl || d.image_url || d.image;
@@ -171,7 +169,6 @@ async function fetchDetails(list, type) {
         }
     });
 
-    // Aspetta tutte le chiamate e rimuove quelle fallite (null)
     return (await Promise.all(promises)).filter(i => i !== null);
 }
 
