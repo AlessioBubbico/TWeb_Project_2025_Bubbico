@@ -1,3 +1,12 @@
+/**
+ * Person Detail Script
+ * This script fetches and displays detailed information about a person
+ * from the AnimeApp API based on the 'id' query parameter in the URL.
+ * It populates the HTML elements with the retrieved data, including name, image,
+ * alternate names, location, birthday, favorites, biography, website link,
+ * staff works, and voice acting roles.
+ *
+ */
 document.addEventListener('DOMContentLoaded', async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
@@ -65,7 +74,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-// Funzione Helper per generare le card dei lavori
+/**
+ * Renders a list of works into a specified container.
+ * @param {string} containerId - The ID of the container element.
+ * @param {Array} worksList - The list of works to render.
+ * @param {string} title - The title for the works section.
+ */
 function renderWorksList(containerId, worksList, title) {
     const container = document.getElementById(containerId);
     if (!container) return;

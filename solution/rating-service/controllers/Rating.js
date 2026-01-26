@@ -1,5 +1,5 @@
 const Rating = require('../models/Rating');
-
+const Stats = require('../models/Stats');
 /**
  * Function 1: bring back all ratings for a specific anime
  *
@@ -44,6 +44,15 @@ exports.getRatingsByAnime = async (req, res) => {
     }
 };
 
+/**
+ *
+ * Function 2: Create or update a rating
+ * This function creates a new rating or updates an existing one
+ * based on the anime_id and username provided in the request body.
+ * @param req
+ * @param res
+ * @returns {Promise<*>}
+ */
 exports.createRating = async (req, res) => {
     try {
         console.log("Backend: Ricevuto payload:", req.body);
@@ -76,9 +85,6 @@ exports.createRating = async (req, res) => {
             { new: true, upsert: true }
         );
 
-        /* // 4. AGGIORNAMENTO STATISTICHE (Opzionale)
-        // Se hai il modello Stats configurato, puoi decommentare questa parte:
-
         if (typeof Stats !== 'undefined') {
             await Stats.findOneAndUpdate(
                 { mal_id: ratingData.anime_id },
@@ -92,7 +98,6 @@ exports.createRating = async (req, res) => {
                 { upsert: true }
             );
         }
-        */
 
         console.log("Salvataggio riuscito:", savedRating);
         res.status(201).json(savedRating);
