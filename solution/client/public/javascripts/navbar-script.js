@@ -2,8 +2,6 @@
  * Navbar Script
  * This script manages the display of the navigation bar based on user session data stored in localStorage.
  * It shows or hides elements depending on whether the user is logged in or not.
- * Author: Alessio Bubbico
- *
  * Dependencies: None
  *
  */

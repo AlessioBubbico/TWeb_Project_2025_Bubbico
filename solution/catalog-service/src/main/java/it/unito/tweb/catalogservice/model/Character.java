@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Character entity representing a character in the catalog.
+ */
 @Entity
 @Table(name = "characters")
 public class Character {

@@ -5,7 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
+/**
+ * Anime entity representing the 'details' table in the database.
+ */
 @Entity
 @Table(name = "details")
 public class Anime {

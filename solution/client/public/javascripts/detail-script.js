@@ -415,7 +415,7 @@ window.goToPersonDetail = goToPersonDetail;
  */
 window.goToCharacterDetail = goToCharacterDetail;
 
-/* **
+/**
  * Fetch and display anime statistics for a given anime id.
  *
  * - Calls the stats API endpoint.

@@ -6,6 +6,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Person entity representing a person's details in the database.
+ */
 @Entity
 @Table(name = "person_details")
 public class Person {

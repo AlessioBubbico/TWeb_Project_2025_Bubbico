@@ -6,6 +6,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Profile entity representing user profile information.
+ */
 @Entity
 @Table(name = "profiles")
 public class Profile {
