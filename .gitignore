@@ -21,10 +21,7 @@ mvnw.cmd
 *.sql
 
 # --- DATA & LOCAL FILES ---
-
-# Ignora l'intera cartella data nella root
-/data/
-# Ma escludi tutto all'interno della cartella data
+#  escludi tutto all'interno della cartella data
 data/*
 # Mantieni i file .gitkeep nella cartella data
 !data/**/.gitkeep
