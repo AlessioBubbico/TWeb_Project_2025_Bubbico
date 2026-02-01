@@ -24,6 +24,10 @@ mvnw.cmd
 
 # Ignora l'intera cartella data nella root
 /data/
+# Ma escludi tutto all'interno della cartella data
+data/*
+# Mantieni i file .gitkeep nella cartella data
+!data/**/.gitkeep
 
 # Ignora qualsiasi file CSV ovunque si trovi
 *.csv

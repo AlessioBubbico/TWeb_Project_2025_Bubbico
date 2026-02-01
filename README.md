@@ -31,6 +31,30 @@ Documentazione tecnica per testare le API:
 
 ## 🗄️ Database Setup
 
+La cartella `data` presente nel repository serve come punto di montaggio per i dataset.
+Poiché i file CSV originali sono molto pesanti, **non sono inclusi** nel repository e devi aggiungerli manualmente.
+
+### Struttura della Cartella Data
+Per far funzionare l'applicazione, scarica i dataset e posizionali così:
+
+```text
+data/
+├── mongo/
+│   ├── favs.csv
+│   ├── ratings.csv
+│   ├── recommendations.csv
+│   └── stats.csv
+├── .gitkeep
+├── character_anime_works.csv
+├── character_nicknames.csv
+├── characters.csv
+├── details.csv
+├── person_alternate_names.csv
+├── person_anime_works.csv
+├── person_details.csv
+├── person_voice_works.csv
+└── profiles.csv
+```
 ### MongoDB Indexes & Performance
 Per garantire che il sistema gestisca milioni di voti senza rallentamenti, è **fondamentale** creare i seguenti indici.
 Possono essere eseguiti nella shell di Mongo (`mongosh`), direttamente dentro MongoDB Compass (Tab "Indexes") o come in questo caso nei file all'interno della cartella models del server "rating-server".
@@ -53,3 +77,4 @@ db.ratings.createIndex({ anime_id: 1, username: 1 }, { unique: true });
 // 3. Raccomandazioni (Opzionale)
 // Migliora le performance delle raccomandazioni basate su mal_id
 db.recommendations.createIndex({ mal_id: 1 });
+```
