@@ -32,10 +32,10 @@ Documentazione tecnica per testare le API:
 ## 🗄️ Database Setup
 
 La cartella `data` presente nel repository serve come punto di montaggio per i dataset.
-Poiché i file CSV originali sono molto pesanti, **non sono inclusi** nel repository e devi aggiungerli manualmente.
+Poiché i file CSV originali sono molto pesanti, **non sono inclusi** nel repository e vanno aggiunti manualmente.
 
 ### Struttura della Cartella Data
-Per far funzionare l'applicazione, scarica i dataset e posizionali così:
+Per far funzionare l'applicazione, scaricare i dataset e posizionarli così:
 
 ```text
 data/
