@@ -22,5 +22,5 @@ favSchema.index({ username: 1 });
  * Unique index to prevent duplicate favorite entries for the same user and item.
  * @type {IndexOptions}
  */
-favSchema.index({ username: 1, anime_id: 1 }, { unique: true });
+favSchema.index({ username: 1, id: 1 }, { unique: true });
 module.exports = mongoose.model('Fav', favSchema, 'favs');

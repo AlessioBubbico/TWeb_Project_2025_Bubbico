@@ -1,5 +1,36 @@
-# TWeb_Project_2025_Bubbico
+# 🎬 Anime Microservices Platform
 
+![Java](https://img.shields.io/badge/Java-17-orange?style=flat&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.0-green?style=flat&logo=springboot)
+![Node.js](https://img.shields.io/badge/Node.js-18-339933?style=flat&logo=nodedotjs)
+![Express](https://img.shields.io/badge/Express.js-4.x-000000?style=flat&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-Aggregation-47A248?style=flat&logo=mongodb)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Relational-4169E1?style=flat&logo=postgresql)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker)
+
+> **Progetto Universitario - TWeb 2025**
+
+Una piattaforma distribuita per il cataloging, rating e raccomandazione di anime. Il sistema implementa un'architettura a **Microservizi Ibrida** (Polyglot Persistence) per ottimizzare la gestione di dati relazionali strutturati e Big Data analitici.
+
+---
+
+## 🏗️ Architecture Overview
+
+Il sistema è orchestrato tramite Docker Compose e suddiviso in 4 domini principali:
+
+```mermaid
+graph TD
+    User((User)) -->|Browser/HTTP| Client[Frontend Client :3030]
+    Client -->|REST API| Gateway[API Gateway :3000]
+    
+    subgraph Backend Infrastructure
+        Gateway -->|/catalog| Catalog[Catalog Service (Java) :8081]
+        Gateway -->|/ratings| Ratings[Rating Service (Node) :3001]
+        
+        Catalog -->|JPA/Hibernate| SQL[(PostgreSQL)]
+        Ratings -->|Mongoose/Aggr.| NoSQL[(MongoDB)]
+    end
+  ``` 
 ## 🚀 Quick Access links
 Ecco i link principali per accedere all'applicazione e alla documentazione:
 
