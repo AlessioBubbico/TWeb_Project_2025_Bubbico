@@ -20,15 +20,15 @@ Il sistema è orchestrato tramite Docker Compose e suddiviso in 4 domini princip
 
 ```mermaid
 graph TD
-    User((User)) -->|Browser/HTTP| Client[Frontend Client :3030]
-    Client -->|REST API| Gateway[API Gateway :3000]
+    User((User)) -->|Browser/HTTP| Client["Frontend Client :3030"]
+    Client -->|REST API| Gateway["API Gateway :3000"]
     
     subgraph Backend Infrastructure
-        Gateway -->|/catalog| Catalog[Catalog Service (Java) :8081]
-        Gateway -->|/ratings| Ratings[Rating Service (Node) :3001]
+        Gateway -->|/catalog| Catalog["Catalog Service (Java) :8081"]
+        Gateway -->|/ratings| Ratings["Rating Service (Node) :3001"]
         
-        Catalog -->|JPA/Hibernate| SQL[(PostgreSQL)]
-        Ratings -->|Mongoose/Aggr.| NoSQL[(MongoDB)]
+        Catalog -->|JPA/Hibernate| SQL["(PostgreSQL)"]
+        Ratings -->|Mongoose/Aggr.| NoSQL["(MongoDB)"]
     end
   ``` 
 ## 🚀 Quick Access links
