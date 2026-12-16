@@ -1,111 +1,169 @@
-# 🎬 Anime Microservices Platform
+# Anime Microservices Platform
 
 ![Java](https://img.shields.io/badge/Java-17-orange?style=flat&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.0-green?style=flat&logo=springboot)
-![Node.js](https://img.shields.io/badge/Node.js-18-339933?style=flat&logo=nodedotjs)
-![Express](https://img.shields.io/badge/Express.js-4.x-000000?style=flat&logo=express)
-![MongoDB](https://img.shields.io/badge/MongoDB-Aggregation-47A248?style=flat&logo=mongodb)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Relational-4169E1?style=flat&logo=postgresql)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.1-green?style=flat&logo=springboot)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat&logo=nodedotjs)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat&logo=mongodb)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-JPA-4169E1?style=flat&logo=postgresql)
 
-> **Progetto Universitario - TWeb 2025**
+**University project - TWeb 2025**
 
-Una piattaforma distribuita per il cataloging, rating e raccomandazione di anime. Il sistema implementa un'architettura a **Microservizi Ibrida** (Polyglot Persistence) per ottimizzare la gestione di dati relazionali strutturati e Big Data analitici.
+Anime Microservices Platform is a web application for exploring anime and the people behind them. Users can search the catalog, browse anime and character pages, view related staff and voice actors, manage a profile and favorites, and interact with ratings and recommendations.
 
----
+The application is split into four services. A web client sends requests to an API gateway, which routes catalog requests to a Java service and rating-related requests to a Node.js service. The services use separate databases: PostgreSQL stores relational catalog data, while MongoDB stores ratings and related data.
 
-## 🏗️ Architecture Overview
+## Features
 
-Il sistema è orchestrato tramite Docker Compose e suddiviso in 4 domini principali:
+- Search and browse anime.
+- View anime, character, and staff details.
+- Browse characters, voice actors, and staff associated with anime.
+- View user profiles and favorite items.
+- Submit ratings and track viewing status.
+- View rating statistics and anime recommendations.
+- Explore API documentation through Swagger.
+
+## Architecture overview
+
+The diagram shows how a browser request flows through the web client and gateway to the backend services. Each backend service communicates with its own database.
 
 ```mermaid
-graph TD
-    User((User)) -->|Browser/HTTP| Client[Frontend Client :3030]
-    Client -->|REST API| Gateway[API Gateway :3000]
-    
-    subgraph Backend Infrastructure
-        Gateway -->|/catalog| Catalog[Catalog Service (Java) :8081]
-        Gateway -->|/ratings| Ratings[Rating Service (Node) :3001]
-        
-        Catalog -->|JPA/Hibernate| SQL[(PostgreSQL)]
-        Ratings -->|Mongoose/Aggr.| NoSQL[(MongoDB)]
-    end
-  ``` 
-## 🚀 Quick Access links
-Ecco i link principali per accedere all'applicazione e alla documentazione:
+flowchart LR
+    User((User)) -->|Browser| Client["Web client :3030"]
+    Client -->|HTTP requests| Gateway["API gateway :3000"]
+    Gateway -->|Catalog requests| Catalog["Catalog service :8081"]
+    Gateway -->|Ratings and recommendations| Rating["Rating service :3001"]
+    Catalog -->|JPA and Hibernate| PostgreSQL[("PostgreSQL: anime")]
+    Rating -->|Mongoose| MongoDB[("MongoDB: anime_ratings")]
+```
 
-* **💻 Frontend Client:** [http://localhost:3030](http://localhost:3030)
-* **🌐 API Gateway:** [http://localhost:3000](http://localhost:3000)
+| Component | Technology | Local port | Responsibility |
+| --- | --- | ---: | --- |
+| `solution/client` | Express, Handlebars | `3030` | Renders the web interface |
+| `solution/api-gateway` | Express | `3000` | Routes and aggregates API requests |
+| `solution/catalog-service` | Java 17, Spring Boot, JPA | `8081` | Serves anime, character, person, and profile data |
+| `solution/rating-service` | Node.js, Express, Mongoose | `3001` | Manages ratings, favorites, statistics, and recommendations |
 
----
+The client uses the gateway for API requests. The gateway connects to the catalog and rating services, and each service connects to its respective database. All components are configured to use local addresses by default.
 
-## 🗺️ Service Map (Ports)
-Riepilogo dei servizi attivi e delle relative porte:
-
-| Servizio | Tecnologia | Porta  | Descrizione |
-| :--- | :--- |:-------| :--- |
-| **Client** | Express/HBS | `3030` | Interfaccia Utente (Frontend) |
-| **API Gateway** | Express | `3000` | Punto di ingresso unico per le API |
-| **Catalog Service** | Java Spring | `8081` | Gestione Dettagli Anime (SQL) |
-| **Rating Service** | Node/Mongo | `3001` | Gestione Voti e Raccomandazioni |
-
----
-
-## 📚 API Documentation (Swagger)
-Documentazione tecnica per testare le API:
-
-* **Main Gateway (Aggregated):** [http://localhost:3000/api-docs/](http://localhost:3000/api-docs/)
-* **Spring Boot Server (Catalog):** [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html)
-* **MongoDB Server (Ratings/Recs):** [http://localhost:3001/api-docs/](http://localhost:3001/api-docs/)
-
----
-
-## 🗄️ Database Setup
-
-La cartella `data` presente nel repository serve come punto di montaggio per i dataset.
-Poiché i file CSV originali sono molto pesanti, **non sono inclusi** nel repository e vanno aggiunti manualmente.
-
-### Struttura della Cartella Data
-Per far funzionare l'applicazione, scaricare i dataset e posizionarli così:
+## Repository structure
 
 ```text
-data/
-├── mongo/
-│   ├── favs.csv
-│   ├── ratings.csv
-│   ├── recommendations.csv
-│   └── stats.csv
-├── .gitkeep
-├── character_anime_works.csv
-├── character_nicknames.csv
-├── characters.csv
-├── details.csv
-├── person_alternate_names.csv
-├── person_anime_works.csv
-├── person_details.csv
-├── person_voice_works.csv
-└── profiles.csv
+TWeb_Project_2025_Bubbico/
+├── data/
+│   ├── mongo/             # MongoDB CSV datasets
+│   └── *.csv              # Catalog and relationship datasets
+├── report/                # Project report
+└── solution/
+    ├── api-gateway/
+    ├── catalog-service/
+    ├── client/
+    └── rating-service/
 ```
-### MongoDB Indexes & Performance
-Per garantire che il sistema gestisca milioni di voti senza rallentamenti, è **fondamentale** creare i seguenti indici.
-Possono essere eseguiti nella shell di Mongo (`mongosh`), direttamente dentro MongoDB Compass (Tab "Indexes") o come in questo caso nei file all'interno della cartella models del server "rating-server".
-Sono ottimizzati per le operazioni più critiche del sistema di votazione e raccomandazione.
+
+## Requirements
+
+- Java JDK 17
+- Node.js and npm
+- PostgreSQL
+- MongoDB
+
+The Gradle Wrapper is included in `solution/catalog-service`.
+
+## Database configuration
+
+### PostgreSQL
+
+The catalog service connects to the `anime` database on `localhost:5432`. Its settings are in `solution/catalog-service/src/main/resources/application.properties`.
+
+Before starting the service:
+
+1. Create a PostgreSQL database named `anime`.
+2. Set the database username and password in `application.properties`.
+3. Ensure the database schema and tables expected by the service already exist.
+
+The service uses Hibernate's `ddl-auto=validate` setting, which checks the schema but does not create or update tables. CSV datasets are available under `data/`; the repository does not include an automated PostgreSQL import script.
+
+### MongoDB
+
+The rating service connects to `mongodb://127.0.0.1:27017/anime_ratings`. Start MongoDB before starting the service. Initial data, if needed, must be imported separately from the datasets under `data/mongo/`.
+
+The following indexes can help common rating and recommendation queries:
 
 ```javascript
 use anime_ratings
 
-// 1. Performance Liste & Ordinamento
-// Serve per paginare velocemente le recensioni (ordinate per voto)
-db.ratings.createIndex({ anime_id: 1, score: -1 });
-
-// 2. Unicità Voto & Velocità Inserimento (CRITICO)
-// Fondamentale per:
-// - Impedire che un utente voti due volte lo stesso anime.
-// - Rendere istantanea la verifica "l'utente ha già votato?".
-// - Eliminare i rallentamenti durante il salvataggio (upsert).
-db.ratings.createIndex({ anime_id: 1, username: 1 }, { unique: true });
-
-// 3. Raccomandazioni (Opzionale)
-// Migliora le performance delle raccomandazioni basate su mal_id
-db.recommendations.createIndex({ mal_id: 1 });
+db.ratings.createIndex({ anime_id: 1, score: -1 })
+db.ratings.createIndex({ anime_id: 1, username: 1 }, { unique: true })
+db.recommendations.createIndex({ mal_id: 1 })
 ```
+
+## Run locally
+
+Start PostgreSQL and MongoDB first. Then run each application in a separate terminal, from the repository root.
+
+### 1. Catalog service
+
+```bash
+cd solution/catalog-service
+./gradlew bootRun
+```
+
+On Windows, use `.\gradlew.bat bootRun` from the `solution\catalog-service` directory.
+The service listens on `http://localhost:8081`.
+
+### 2. Rating service
+
+```bash
+cd solution/rating-service
+npm install
+npm start
+```
+
+The service listens on `http://localhost:3001`.
+
+### 3. API gateway
+
+```bash
+cd solution/api-gateway
+npm install
+npm start
+```
+
+The gateway listens on `http://localhost:3000`.
+
+### 4. Web client
+
+```bash
+cd solution/client
+npm install
+npm start
+```
+
+Open the application at `http://localhost:3030`.
+
+## Useful links
+
+- [Web application](http://localhost:3030)
+- [API gateway](http://localhost:3000)
+- [Gateway Swagger UI](http://localhost:3000/api-docs/)
+- [Catalog service Swagger UI](http://localhost:8081/swagger-ui/index.html)
+- [Rating service Swagger UI](http://localhost:3001/api-docs/)
+
+These links are available when the corresponding services are running locally.
+
+## Run tests
+
+The catalog service tests can be run with:
+
+```bash
+cd solution/catalog-service
+./gradlew test
+```
+
+## Configuration notes
+
+- The client sends browser API requests to `http://localhost:3000`.
+- The gateway connects to the catalog service at `localhost:8081` and the rating service at `localhost:3001`.
+- The rating service connects to MongoDB at `127.0.0.1:27017`.
+- The repository does not include a Docker Compose configuration; start the databases and application services separately.
+- If you use different hosts or ports, update the corresponding service configuration and URLs.
